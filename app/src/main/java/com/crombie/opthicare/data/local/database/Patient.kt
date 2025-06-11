@@ -11,7 +11,5 @@ data class Patient(
     val gender: String,
     val age: Int,
     val documentNumber: String?,
-    val language: String,
-    val leftEye: Double,
-    val rightEye: Double
+    val language: String
 )

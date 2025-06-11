@@ -111,7 +111,7 @@ fun AppNavigation(
                 title = stringResource(id = R.string.patient_form),
                 modifier = Modifier.fillMaxSize()
             ) {
-                PatientDataView(onClick = { name, lastName, gender, age, id, language, leftEye, rightEye, rememberPatient ->
+                PatientDataView(onClick = { name, lastName, gender, age, id, language, rememberPatient ->
                     viewModel.savePatientIfNeeded(
                         name,
                         lastName,
@@ -119,8 +119,6 @@ fun AppNavigation(
                         age,
                         id,
                         language,
-                        leftEye.toDouble(),
-                        rightEye.toDouble(),
                         rememberPatient
                     )
                 })

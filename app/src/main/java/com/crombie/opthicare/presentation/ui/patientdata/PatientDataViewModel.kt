@@ -31,15 +31,13 @@ class PatientDataViewModel @Inject constructor(
         age: Int,
         documentNumber: String?,
         language: String,
-        leftEye: Double,
-        rightEye: Double,
         rememberPatient: Boolean,
     ) {
         viewModelScope.launch {
             _saveState.value = UiState.Loading
 
             try {
-                val patient = PatientModel(name, lastName, gender, age, documentNumber, language, leftEye, rightEye)
+                val patient = PatientModel(name, lastName, gender, age, documentNumber, language)
 
                 if (!mqttUseCase.isClientConnected()) {
                     mqttUseCase.connect()

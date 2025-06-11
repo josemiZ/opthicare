@@ -7,6 +7,4 @@ data class PatientModel(
     val age: Int,
     val documentNumber: String?,
     val language: String,
-    val leftEye: Double,
-    val rightEye: Double,
 )

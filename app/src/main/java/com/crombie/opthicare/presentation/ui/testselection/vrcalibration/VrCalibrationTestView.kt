@@ -12,10 +12,18 @@ fun VrCalibrationTestView(
     InstructionStepsUI(
         currentStep = currentStep,
         onPrevious = {
-            onClick(it)
+            when (it) {
+                InstructionStep.Step3 -> onClick(InstructionStep.Step2)
+                InstructionStep.Step2 -> onClick(InstructionStep.Step1)
+                else -> onClick(it)
+            }
         },
         onNext = {
-            onClick(it)
+            when (it) {
+                InstructionStep.Step2 -> onClick(InstructionStep.Step3)
+                InstructionStep.Step3 -> onClick(InstructionStep.FinalStep)
+                else -> onClick(it)
+            }
         },
         modifier = modifier
     )

@@ -16,9 +16,7 @@ class PatientRepositoryImpl @Inject constructor(
             gender = patient.gender,
             age = patient.age,
             documentNumber = patient.documentNumber,
-            language = patient.language,
-            leftEye = patient.leftEye,
-            rightEye = patient.rightEye
+            language = patient.language
         )
         return dao.insertPatient(entity)
     }

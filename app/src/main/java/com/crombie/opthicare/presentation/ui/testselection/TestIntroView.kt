@@ -30,9 +30,19 @@ fun TestIntroView(modifier: Modifier = Modifier) {
             val viewModel = hiltViewModel<VrCalibrationViewModel>()
 
             val result by viewModel.calibrationResult.collectAsState()
+            val calibrationStatus by viewModel.calibrationStatusModel.collectAsState()
 
-            if (result == true) {
-                currentStep = InstructionStep.Step3
+            LaunchedEffect(result) {
+                if (result == true) {
+                    currentStep = InstructionStep.Step2
+                    viewModel.listenCalibrationStatus()
+                }
+            }
+
+            LaunchedEffect(calibrationStatus) {
+                if (calibrationStatus.isCalibrationFinished) {
+                    currentStep = InstructionStep.Step3
+                }
             }
 
             LaunchedEffect(Unit) {
@@ -42,7 +52,7 @@ fun TestIntroView(modifier: Modifier = Modifier) {
             VrCalibrationTestView(currentStep) {
                 currentStep = it
                 when (it) {
-                    InstructionStep.Step2 -> viewModel.startCalibration()
+                    InstructionStep.Step1 -> viewModel.startCalibration()
                     InstructionStep.FinalStep -> {
                         innerNavController.navigate(TestNavigationComponents.TestSelection)
                     }

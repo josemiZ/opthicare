@@ -29,7 +29,7 @@ import com.crombie.opthicare.presentation.utils.ThemePreview
 
 @Composable
 fun PatientDataView(
-    onClick: (String, String, String, Int, String?, String, String, String, Boolean) -> Unit,
+    onClick: (String, String, String, Int, String?, String, Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
 
@@ -43,8 +43,6 @@ fun PatientDataView(
     val languageOptions = LanguageOption.entries
     val context = LocalContext.current
     val (selectedLanguage, onLanguageSelected) = remember { mutableStateOf(languageOptions[0]) }
-    var refractionLeftEye by remember { mutableStateOf("") }
-    var refractionRightEye by remember { mutableStateOf("") }
 
     Column(modifier = modifier.padding(all = 16.dp)) {
         Text(
@@ -86,7 +84,6 @@ fun PatientDataView(
             onValueChange = { id = it },
             label = { Text(text = stringResource(R.string.document_number_optional)) },
             placeholder = { Text(text = stringResource(R.string.document_number_optional)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
         Text(
             text = stringResource(id = R.string.select_test_language),
@@ -104,24 +101,6 @@ fun PatientDataView(
                 }
             )
         }
-        Text(
-            text = stringResource(R.string.refraction_register),
-            modifier = Modifier.padding(vertical = 8.dp)
-        )
-        OutlinedTextField(
-            value = refractionLeftEye,
-            onValueChange = { refractionLeftEye = it },
-            label = { Text(text = stringResource(R.string.refraction_left_eye)) },
-            placeholder = { Text(text = stringResource(R.string.refraction_left_eye)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
-        )
-        OutlinedTextField(
-            value = refractionRightEye,
-            onValueChange = { refractionRightEye = it },
-            label = { Text(text = stringResource(R.string.refraction_right_eye)) },
-            placeholder = { Text(text = stringResource(R.string.refraction_right_eye)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
-        )
         CheckBoxText(text = stringResource(R.string.remember_patient)) { rememberPatient = it }
         Button(
             onClick = {
@@ -132,14 +111,11 @@ fun PatientDataView(
                     age.text.toInt(),
                     id.text,
                     selectedLanguage.mqttValue,
-                    refractionLeftEye,
-                    refractionRightEye,
                     rememberPatient
                 )
             },
             modifier = Modifier.padding(top = 8.dp),
             enabled = name.text.isNotEmpty() && lastName.text.isNotEmpty() && age.text.isNotEmpty()
-                    && refractionLeftEye.isNotEmpty() && refractionRightEye.isNotEmpty()
         ) {
             Text(text = stringResource(R.string.begin_patient_test))
         }
@@ -152,7 +128,7 @@ private fun Preview() {
     OpthiCareTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) {
             PatientDataView(
-                onClick = { _, _, _, _, _, _, _, _, _ -> },
+                onClick = { _, _, _, _, _, _, _ -> },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(it)
