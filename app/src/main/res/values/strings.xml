@@ -81,4 +81,9 @@
     <string name="setup_vr_ready_2">You can continue with the patient\'s evaluation.</string>
     <string name="setup_vr_ready_3">Next screen you could begin the testing process for your patient.</string>
     <string name="vr_device_connected">VR device connected</string>
+    <string name="ready_tablet_is_connected_successfully_to_vr">Ready! Tablet is connected successfully to VR.</string>
+    <string name="you_can_continue_with_the_patient_s_evaluation">You can continue with the patient\'s evaluation.</string>
+    <string name="in_the_next_screen_you_can_begin_the_process_of_testing">In the next screen you can begin the process of testing.</string>
+    <string name="shortcut_short_label">Admin</string>
+    <string name="shortcut_long_label">Open Admin Menu</string>
 </resources>

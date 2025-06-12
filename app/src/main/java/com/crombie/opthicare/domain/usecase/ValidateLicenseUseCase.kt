@@ -14,8 +14,8 @@ class ValidateLicenseUseCase @Inject constructor(
 
         return when {
             licenseDate == null -> LicenseState.NotFound
-            now.after(licenseDate) -> LicenseState.Expired
-            else -> LicenseState.Valid
+            now.after(licenseDate) -> LicenseState.Expired(licenseDate)
+            else -> LicenseState.Valid(licenseDate)
         }
     }
 }

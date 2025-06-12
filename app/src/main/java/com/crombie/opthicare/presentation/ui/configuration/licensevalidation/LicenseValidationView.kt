@@ -35,7 +35,7 @@ fun LicenseValidationView(
     Column(modifier = modifier) {
         Text(
             text = text,
-            color = if (state == LicenseState.Valid) Color.Green else Color.Red
+            color = if (state is LicenseState.Valid) Color.Green else Color.Red
         )
 
         Spacer(Modifier.height(16.dp))

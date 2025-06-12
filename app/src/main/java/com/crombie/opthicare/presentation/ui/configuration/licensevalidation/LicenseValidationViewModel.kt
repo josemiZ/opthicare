@@ -13,7 +13,7 @@ class LicenseValidationViewModel @Inject constructor(
     private val validateLicenseUseCase: ValidateLicenseUseCase
 ) : BaseViewModel() {
 
-    private val _state = mutableStateOf<LicenseState>(LicenseState.Valid)
+    private val _state = mutableStateOf<LicenseState>(LicenseState.NotFound)
     val state: State<LicenseState> = _state
 
     fun checkLicense() {
