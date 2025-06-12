@@ -20,6 +20,7 @@ import com.crombie.opthicare.presentation.ui.testselection.vrcalibration.VrCalib
 @Composable
 fun TestIntroView(modifier: Modifier = Modifier) {
     val innerNavController = rememberNavController()
+    val testFlowViewModel = hiltViewModel<TestFlowViewModel>()
     NavHost(
         navController = innerNavController,
         startDestination = TestNavigationComponents.VRCalibration,
@@ -62,15 +63,40 @@ fun TestIntroView(modifier: Modifier = Modifier) {
         }
 
         composable<TestNavigationComponents.TestSelection> {
-            TestSelectionView(emptyList()) {
+            TestSelectionView(testFlowViewModel.completedTests.collectAsState().value) { selectedTest ->
+                testFlowViewModel.selectTest(selectedTest)
+                testFlowViewModel.publishTest(selectedTest)
                 innerNavController.navigate(TestNavigationComponents.TestInProgress)
             }
         }
 
         composable<TestNavigationComponents.TestInProgress> {
-            TestLoadingView {
-                innerNavController.navigate(TestNavigationComponents.VRCalibration)
+            val result by testFlowViewModel.testResult.collectAsState()
+            val testType = testFlowViewModel.selectedTestType.collectAsState().value
+
+            if (result != null) {
+                SuccessResultView(
+                    testType = testType?:TestType.VISUAL_ACUITY,
+                    onPerformAnotherTest = {
+                        testFlowViewModel.reset()
+                        innerNavController.navigate(TestNavigationComponents.TestSelection)
+                    },
+                    onFinishAndGenerateReport = {
+                        innerNavController.navigate(TestNavigationComponents.Report)
+                    }
+                )
+            } else {
+                TestLoadingView(
+                    onCancel = {
+                        testFlowViewModel.reset()
+                        innerNavController.popBackStack()
+                    }
+                )
             }
+        }
+
+        composable<TestNavigationComponents.Report> {
+            ReportInProgressView()
         }
     }
 }
