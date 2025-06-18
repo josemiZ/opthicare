@@ -1,11 +1,14 @@
 package com.crombie.opthicare.presentation.ui.patientdata
 
 import android.content.Context
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.viewModelScope
 import com.crombie.opthicare.R
 import com.crombie.opthicare.domain.model.PatientModel
 import com.crombie.opthicare.domain.usecase.MqttUseCase
 import com.crombie.opthicare.domain.usecase.SavePatientUseCase
+import com.crombie.opthicare.domain.usecase.SearchPatientUseCase
 import com.crombie.opthicare.presentation.utils.BaseViewModel
 import com.crombie.opthicare.presentation.utils.UiState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -19,10 +22,20 @@ import javax.inject.Inject
 class PatientDataViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val savePatientUseCase: SavePatientUseCase,
+    private val searchPatientUseCase: SearchPatientUseCase,
     private val mqttUseCase: MqttUseCase,
 ): BaseViewModel() {
     private val _saveState = MutableStateFlow<UiState<Unit>>(UiState.Idle)
     val saveState: StateFlow<UiState<Unit>> = _saveState
+
+    private val _searchResults = mutableStateOf<List<PatientModel>>(emptyList())
+    val searchResults: State<List<PatientModel>> = _searchResults
+
+    fun searchPatient(query: String) {
+        viewModelScope.launch {
+            _searchResults.value = searchPatientUseCase(query)
+        }
+    }
 
     fun savePatientIfNeeded(
         name: String,

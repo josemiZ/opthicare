@@ -20,4 +20,17 @@ class PatientRepositoryImpl @Inject constructor(
         )
         return dao.insertPatient(entity)
     }
+
+    override suspend fun searchPatients(query: String): List<PatientModel> {
+        return dao.searchPatients(query).map {
+            PatientModel(
+                name = it.name,
+                lastName = it.lastName,
+                gender = it.gender,
+                age = it.age,
+                documentNumber = it.documentNumber,
+                language = it.language
+            )
+        }
+    }
 }

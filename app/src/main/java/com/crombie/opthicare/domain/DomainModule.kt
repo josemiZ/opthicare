@@ -9,6 +9,7 @@ import com.crombie.opthicare.domain.usecase.DetermineStartDestinationUseCase
 import com.crombie.opthicare.domain.usecase.MqttUseCase
 import com.crombie.opthicare.domain.usecase.SaveDoctorDataUseCase
 import com.crombie.opthicare.domain.usecase.SavePatientUseCase
+import com.crombie.opthicare.domain.usecase.SearchPatientUseCase
 import com.crombie.opthicare.domain.usecase.ValidateLicenseUseCase
 import dagger.Module
 import dagger.Provides
@@ -49,4 +50,9 @@ object DomainModule {
     fun provideCreateLicenseUseCase(
         repository: LicenseRepository
     ): CreateLicenseUseCase = CreateLicenseUseCase(repository)
+
+    @Provides
+    fun provideSearchPatientUseCase(
+        repository: PatientRepository
+    ): SearchPatientUseCase = SearchPatientUseCase(repository)
 }

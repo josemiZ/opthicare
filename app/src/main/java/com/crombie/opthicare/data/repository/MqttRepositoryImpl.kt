@@ -69,7 +69,7 @@ class MqttRepositoryImpl @Inject constructor(
     override fun subscribe(topic: String): Flow<String> = callbackFlow {
         mqttClient.toAsync().subscribeWith()
             .topicFilter(topic)
-            .qos(MqttQos.AT_LEAST_ONCE)
+            .qos(MqttQos.AT_MOST_ONCE)
             .callback { publish ->
                 trySend(String(publish.payloadAsBytes)).isSuccess
             }

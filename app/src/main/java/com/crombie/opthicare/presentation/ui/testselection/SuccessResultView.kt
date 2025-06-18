@@ -28,9 +28,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.crombie.opthicare.R
 
 @Composable
 fun SuccessResultView(
@@ -93,7 +95,7 @@ fun SuccessResultView(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "$subtitle ¿Qué deseas hacer a continuación?",
+                    text = stringResource(R.string.what_do_you_want_next, subtitle),
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.Gray,
                     textAlign = TextAlign.Center
@@ -115,7 +117,7 @@ fun SuccessResultView(
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Realizar otro test")
+                    Text(stringResource(R.string.take_another_test))
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -134,7 +136,7 @@ fun SuccessResultView(
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Finalizar ronda de test y generar reporte")
+                    Text(stringResource(R.string.end_test_and_create_report))
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -142,7 +144,7 @@ fun SuccessResultView(
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
                 Text(
-                    text = "El reporte incluirá un resumen detallado de todos los tests completados en esta sesión.",
+                    text = stringResource(R.string.the_report_contains_a_detail_resume_of_every_completed_test),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.Gray,
                     textAlign = TextAlign.Center

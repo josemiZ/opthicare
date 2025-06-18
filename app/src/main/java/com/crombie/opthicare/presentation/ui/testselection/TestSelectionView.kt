@@ -23,6 +23,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -37,6 +41,9 @@ fun TestSelectionView(
     selectedTypes: List<TestType>,
     onTestSelected: (TestType) -> Unit
 ) {
+    var showDialog by remember { mutableStateOf(false) }
+    var selectedTest by remember { mutableStateOf<TestOption?>(null) }
+
     val options = TestType.entries.map { type ->
         TestOption(
             type = type,
@@ -67,7 +74,7 @@ fun TestSelectionView(
             columns = GridCells.Fixed(2),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.heightIn(max = 320.dp)
+            modifier = Modifier.heightIn(max = 350.dp)
         ) {
             items(options) { test ->
                 Card(
@@ -78,7 +85,14 @@ fun TestSelectionView(
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { onTestSelected(test.type) }
+                        .clickable {
+                            if (test.isSelected) {
+                                selectedTest = test
+                                showDialog = true
+                            } else {
+                                onTestSelected(test.type)
+                            }
+                        }
                 ) {
                     Column(
                         modifier = Modifier
@@ -93,7 +107,7 @@ fun TestSelectionView(
                                 painter = painterResource(id = test.type.iconRes),
                                 contentDescription = null,
                                 tint = Color(0xFF0F2C5C),
-                                modifier = Modifier.size(24.dp)
+                                modifier = Modifier.size(32.dp)
                             )
                             if (test.isSelected) {
                                 Icon(
@@ -118,5 +132,15 @@ fun TestSelectionView(
         }
 
         Spacer(modifier = Modifier.height(16.dp))
+    }
+
+    if (showDialog && selectedTest != null) {
+        RepeatTestDialog(
+            onDismiss = { showDialog = false },
+            onConfirm = {
+                showDialog = false
+                selectedTest?.let { onTestSelected(it.type) }
+            }
+        )
     }
 }

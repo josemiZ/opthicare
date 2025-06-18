@@ -13,12 +13,16 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.crombie.opthicare.presentation.ui.navigation.TestNavigationComponents
+import com.crombie.opthicare.presentation.ui.report.ReportInProgressView
 import com.crombie.opthicare.presentation.ui.testselection.vrcalibration.InstructionStep
 import com.crombie.opthicare.presentation.ui.testselection.vrcalibration.VrCalibrationTestView
 import com.crombie.opthicare.presentation.ui.testselection.vrcalibration.VrCalibrationViewModel
 
 @Composable
-fun TestIntroView(modifier: Modifier = Modifier) {
+fun TestIntroView(
+    modifier: Modifier = Modifier,
+    goToHome: () -> Unit
+) {
     val innerNavController = rememberNavController()
     val testFlowViewModel = hiltViewModel<TestFlowViewModel>()
     NavHost(
@@ -57,6 +61,7 @@ fun TestIntroView(modifier: Modifier = Modifier) {
                     InstructionStep.FinalStep -> {
                         innerNavController.navigate(TestNavigationComponents.TestSelection)
                     }
+
                     else -> {}
                 }
             }
@@ -73,10 +78,15 @@ fun TestIntroView(modifier: Modifier = Modifier) {
         composable<TestNavigationComponents.TestInProgress> {
             val result by testFlowViewModel.testResult.collectAsState()
             val testType = testFlowViewModel.selectedTestType.collectAsState().value
+            var showDialog by remember { mutableStateOf(false) }
+
+            LaunchedEffect(Unit) {
+                testFlowViewModel.subscribe()
+            }
 
             if (result != null) {
                 SuccessResultView(
-                    testType = testType?:TestType.VISUAL_ACUITY,
+                    testType = testType ?: TestType.VISUAL_ACUITY,
                     onPerformAnotherTest = {
                         testFlowViewModel.reset()
                         innerNavController.navigate(TestNavigationComponents.TestSelection)
@@ -87,7 +97,15 @@ fun TestIntroView(modifier: Modifier = Modifier) {
                 )
             } else {
                 TestLoadingView(
-                    onCancel = {
+                    onCancel = { showDialog = true }
+                )
+            }
+
+            if (showDialog) {
+                CancelTestDialog(
+                    onDismiss = { showDialog = false },
+                    onGoToHome = { goToHome() },
+                    onBackToSelection = {
                         testFlowViewModel.reset()
                         innerNavController.popBackStack()
                     }

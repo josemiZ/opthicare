@@ -86,4 +86,20 @@
     <string name="in_the_next_screen_you_can_begin_the_process_of_testing">In the next screen you can begin the process of testing.</string>
     <string name="shortcut_short_label">Admin</string>
     <string name="shortcut_long_label">Open Admin Menu</string>
+    <string name="no">No</string>
+    <string name="yes_try_again">Yes, try again</string>
+    <string name="this_test_is_already_been_done">This test is already been done</string>
+    <string name="do_you_want_to_try_this_test_again_this_deletes_test_preview_record">¿Do you want to try this test again? This deletes test preview record.</string>
+    <string name="do_you_want_to_cancel_the_test">¿Do you want to cancel the test?</string>
+    <string name="please_select_an_option_to_continue">Please, select an option to continue:</string>
+    <string name="back_to_home">Back to Home</string>
+    <string name="back_to_test_selection">Back to test selection</string>
+    <string name="when_the_test_is_cancelled_the_data_will_not_be_saved">When the test is cancelled, the data will not be saved.</string>
+    <string name="what_do_you_want_next">%1$s ¿What do you want next?</string>
+    <string name="take_another_test">Take another test</string>
+    <string name="end_test_and_create_report">End test and create report</string>
+    <string name="the_report_contains_a_detail_resume_of_every_completed_test">The report contains a detail resume of every completed test.</string>
+    <string name="search_patient">Search patient</string>
+    <string name="document">Document: %1$s</string>
+    <string name="search_by_first_name_last_name_or_document_number">Search by first name, last name or document number</string>
 </resources>

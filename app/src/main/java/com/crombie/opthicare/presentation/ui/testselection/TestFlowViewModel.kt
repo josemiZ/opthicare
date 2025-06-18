@@ -18,18 +18,18 @@ class TestFlowViewModel @Inject constructor(
     private val _selectedTestType = MutableStateFlow<TestType?>(null)
     val selectedTestType: StateFlow<TestType?> = _selectedTestType
 
-    private val _loading = MutableStateFlow(false)
-    val loading: StateFlow<Boolean> = _loading
-
     private val _completedTests = MutableStateFlow<List<TestType>>(emptyList())
     val completedTests: StateFlow<List<TestType>> = _completedTests
 
     private val _testResult = MutableStateFlow<TestResult?>(null)
     val testResult: StateFlow<TestResult?> = _testResult
 
-    init {
+    fun subscribe() {
         viewModelScope.launch {
-            mqttUseCase.subscribe("tests").collect { message ->
+            if (!mqttUseCase.isClientConnected()) {
+                mqttUseCase.connect()
+            }
+            mqttUseCase.subscribe("test/finish").collect { message ->
                 val result = parseOrDefault(message, TestResult())
                 _testResult.value = result
                 _completedTests.value = result.getCompletedTestTypes()
@@ -45,13 +45,14 @@ class TestFlowViewModel @Inject constructor(
         val testIndex = TestType.entries.indexOf(testType)
         val payload = """{ "testSelected": $testIndex }"""
         viewModelScope.launch {
-            _loading.value = true
+            if (!mqttUseCase.isClientConnected()) {
+                mqttUseCase.connect()
+            }
             mqttUseCase.publish("tests", payload)
         }
     }
 
     fun reset() {
         _testResult.value = null
-        _loading.value = false
     }
 }

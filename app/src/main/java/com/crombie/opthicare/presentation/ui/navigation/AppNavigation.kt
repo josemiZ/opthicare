@@ -1,6 +1,7 @@
 package com.crombie.opthicare.presentation.ui.navigation
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -23,6 +24,7 @@ import com.crombie.opthicare.presentation.ui.configuration.createlicense.License
 import com.crombie.opthicare.presentation.ui.configuration.licensevalidation.LicenseValidationView
 import com.crombie.opthicare.presentation.ui.configuration.licensevalidation.LicenseValidationViewModel
 import com.crombie.opthicare.presentation.ui.doctordata.DoctorDataView
+import com.crombie.opthicare.presentation.ui.doctordata.DoctorDataViewModel
 import com.crombie.opthicare.presentation.ui.main.MainMenuView
 import com.crombie.opthicare.presentation.ui.patientdata.PatientDataView
 import com.crombie.opthicare.presentation.ui.patientdata.PatientDataViewModel
@@ -31,7 +33,6 @@ import com.crombie.opthicare.presentation.ui.vrsetup.VRSetupView
 import com.crombie.opthicare.presentation.ui.vrsetup.VRSetupViewModel
 import com.crombie.opthicare.presentation.utils.UiState
 import com.crombie.opthicare.presentation.utils.navigateUpTo
-import com.crombie.opthicare.presentation.ui.doctordata.DoctorDataViewModel
 
 @Composable
 fun AppNavigation(
@@ -99,6 +100,7 @@ fun AppNavigation(
         composable<MainNavigationComponents.PatientData> {
             val viewModel = hiltViewModel<PatientDataViewModel>()
             val uiSate = viewModel.saveState.collectAsState()
+            val searchResults = viewModel.searchResults
 
             LaunchedEffect(uiSate.value) {
                 if (uiSate.value is UiState.Success) {
@@ -111,17 +113,22 @@ fun AppNavigation(
                 title = stringResource(id = R.string.patient_form),
                 modifier = Modifier.fillMaxSize()
             ) {
-                PatientDataView(onClick = { name, lastName, gender, age, id, language, rememberPatient ->
-                    viewModel.savePatientIfNeeded(
-                        name,
-                        lastName,
-                        gender,
-                        age,
-                        id,
-                        language,
-                        rememberPatient
-                    )
-                })
+                PatientDataView(
+                    searchResults = searchResults.value,
+                    searchPatient = viewModel::searchPatient,
+                    onClick = { name, lastName, gender, age, id, language, rememberPatient ->
+                        viewModel.savePatientIfNeeded(
+                            name,
+                            lastName,
+                            gender,
+                            age,
+                            id,
+                            language,
+                            rememberPatient
+                        )
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
 
@@ -130,7 +137,9 @@ fun AppNavigation(
                 title = stringResource(id = R.string.test_selection),
                 modifier = Modifier.fillMaxSize()
             ) {
-                TestIntroView()
+                TestIntroView {
+                    navController.navigateUpTo(MainNavigationComponents.Main)
+                }
             }
         }
 

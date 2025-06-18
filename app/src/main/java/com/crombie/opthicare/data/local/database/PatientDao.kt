@@ -13,4 +13,13 @@ interface PatientDao {
 
     @Query("SELECT * FROM patient ORDER BY id DESC")
     fun getAllPatients(): Flow<List<Patient>>
+
+    @Query("""
+    SELECT * FROM patient
+    WHERE name LIKE '%' || :query || '%'
+       OR lastName LIKE '%' || :query || '%'
+       OR documentNumber LIKE '%' || :query || '%'
+    ORDER BY id DESC
+""")
+    suspend fun searchPatients(query: String): List<Patient>
 }

@@ -6,10 +6,10 @@ import androidx.annotation.StringRes
 import com.crombie.opthicare.R
 
 enum class TestType(@StringRes val labelRes: Int, @DrawableRes val iconRes: Int) {
-    VISUAL_ACUITY(R.string.visual_acuity, R.drawable.ic_logo),
-    MACULA(R.string.macula, R.drawable.ic_logo),
-    COLOR_BLINDNESS(R.string.color_blindness, R.drawable.ic_logo),
-    VISUAL_FIELD_TEST(R.string.visual_field_test, R.drawable.ic_logo);
+    VISUAL_ACUITY(R.string.visual_acuity, R.drawable.ic_eye),
+    MACULA(R.string.macula, R.drawable.ic_sight),
+    COLOR_BLINDNESS(R.string.color_blindness, R.drawable.ic_palette),
+    VISUAL_FIELD_TEST(R.string.visual_field_test, R.drawable.ic_grid);
 
     companion object {
         fun fromLabel(label: String, context: Context): TestType? {

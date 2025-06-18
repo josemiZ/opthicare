@@ -1,11 +1,17 @@
 package com.crombie.opthicare.presentation.ui.patientdata
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -14,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -21,6 +28,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.crombie.opthicare.R
+import com.crombie.opthicare.domain.model.PatientModel
 import com.crombie.opthicare.presentation.ui.common.CheckBoxText
 import com.crombie.opthicare.presentation.ui.common.RadioButtonText
 import com.crombie.opthicare.presentation.ui.theme.OpthiCareTheme
@@ -29,7 +37,9 @@ import com.crombie.opthicare.presentation.utils.ThemePreview
 
 @Composable
 fun PatientDataView(
+    searchResults: List<PatientModel>,
     onClick: (String, String, String, Int, String?, String, Boolean) -> Unit,
+    searchPatient: (String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
 
@@ -44,11 +54,22 @@ fun PatientDataView(
     val context = LocalContext.current
     val (selectedLanguage, onLanguageSelected) = remember { mutableStateOf(languageOptions[0]) }
 
+    var showSearchDialog by remember { mutableStateOf(false) }
+
     Column(modifier = modifier.padding(all = 16.dp)) {
-        Text(
-            text = stringResource(R.string.patient_header),
-            modifier = Modifier.padding(vertical = 8.dp)
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.patient_header),
+                modifier = Modifier.padding(vertical = 8.dp)
+            )
+            IconButton(onClick = { showSearchDialog = true }) {
+                Icon(Icons.Default.Search, contentDescription = stringResource(R.string.search_patient))
+            }
+        }
         OutlinedTextField(
             value = name,
             onValueChange = { name = it },
@@ -120,6 +141,24 @@ fun PatientDataView(
             Text(text = stringResource(R.string.begin_patient_test))
         }
     }
+
+    if (showSearchDialog) {
+        SearchPatientDialog(
+            onDismiss = { showSearchDialog = false },
+            onPatientSelected = { patient ->
+                name = TextFieldValue(patient.name)
+                lastName = TextFieldValue(patient.lastName)
+                onGenderSelected(patient.gender)
+                age = TextFieldValue(patient.age.toString())
+                id = TextFieldValue(patient.documentNumber ?: "")
+                onLanguageSelected(languageOptions.firstOrNull {
+                    it.mqttValue == patient.language
+                } ?: languageOptions[0])
+            },
+            patients = searchResults,
+            onSearchQueryChange = { searchPatient(it) }
+        )
+    }
 }
 
 @ThemePreview
@@ -128,7 +167,9 @@ private fun Preview() {
     OpthiCareTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) {
             PatientDataView(
+                searchResults = emptyList(),
                 onClick = { _, _, _, _, _, _, _ -> },
+                searchPatient = {},
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(it)
