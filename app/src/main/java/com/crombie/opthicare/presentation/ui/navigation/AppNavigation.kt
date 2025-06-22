@@ -116,14 +116,15 @@ fun AppNavigation(
                 PatientDataView(
                     searchResults = searchResults.value,
                     searchPatient = viewModel::searchPatient,
-                    onClick = { name, lastName, gender, age, id, language, rememberPatient ->
+                    onClick = { patient, rememberPatient ->
                         viewModel.savePatientIfNeeded(
-                            name,
-                            lastName,
-                            gender,
-                            age,
-                            id,
-                            language,
+                            patient.id,
+                            patient.name,
+                            patient.lastName,
+                            patient.gender,
+                            patient.age,
+                            patient.documentNumber,
+                            patient.language,
                             rememberPatient
                         )
                     },

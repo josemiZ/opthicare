@@ -11,6 +11,7 @@ class PatientRepositoryImpl @Inject constructor(
 ) : PatientRepository {
     override suspend fun savePatient(patient: PatientModel): Long {
         val entity = Patient(
+            id = patient.id,
             name = patient.name,
             lastName = patient.lastName,
             gender = patient.gender,
@@ -24,6 +25,7 @@ class PatientRepositoryImpl @Inject constructor(
     override suspend fun searchPatients(query: String): List<PatientModel> {
         return dao.searchPatients(query).map {
             PatientModel(
+                id = it.id,
                 name = it.name,
                 lastName = it.lastName,
                 gender = it.gender,

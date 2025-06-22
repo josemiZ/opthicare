@@ -1,6 +1,7 @@
 package com.crombie.opthicare.domain.model
 
 data class PatientModel(
+    val id: Int,
     val name: String,
     val lastName: String,
     val gender: String,

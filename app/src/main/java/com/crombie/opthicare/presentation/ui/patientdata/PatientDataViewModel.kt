@@ -38,6 +38,7 @@ class PatientDataViewModel @Inject constructor(
     }
 
     fun savePatientIfNeeded(
+        id: Int,
         name: String,
         lastName: String,
         gender: String,
@@ -50,7 +51,7 @@ class PatientDataViewModel @Inject constructor(
             _saveState.value = UiState.Loading
 
             try {
-                val patient = PatientModel(name, lastName, gender, age, documentNumber, language)
+                val patient = PatientModel(id, name, lastName, gender, age, documentNumber, language)
 
                 if (!mqttUseCase.isClientConnected()) {
                     mqttUseCase.connect()

@@ -12,15 +12,14 @@ import androidx.compose.ui.Modifier
 @Composable
 fun CheckBoxText(
     text: String,
+    isChecked: Boolean,
     modifier: Modifier = Modifier,
-    onCheckedChange: (Boolean) -> Unit
+    onCheckedChange: (Boolean) -> Unit,
 ) {
-    val checked = remember { mutableStateOf(false) }
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         Checkbox(
-            checked = checked.value,
+            checked = isChecked,
             onCheckedChange = {
-                checked.value = it
                 onCheckedChange(it)
             }
         )

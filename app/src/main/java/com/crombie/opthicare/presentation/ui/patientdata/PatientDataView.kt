@@ -38,9 +38,9 @@ import com.crombie.opthicare.presentation.utils.ThemePreview
 @Composable
 fun PatientDataView(
     searchResults: List<PatientModel>,
-    onClick: (String, String, String, Int, String?, String, Boolean) -> Unit,
-    searchPatient: (String) -> Unit = {},
+    onClick: (PatientModel, Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    searchPatient: (String) -> Unit = {},
 ) {
 
     var rememberPatient by remember { mutableStateOf(false) }
@@ -49,16 +49,19 @@ fun PatientDataView(
     val genderList = listOf(stringResource(R.string.male), stringResource(R.string.female))
     val (selectedGender, onGenderSelected) = remember { mutableStateOf(genderList[0]) }
     var age by remember { mutableStateOf(TextFieldValue("")) }
-    var id by remember { mutableStateOf(TextFieldValue("")) }
+    var document by remember { mutableStateOf(TextFieldValue("")) }
+    var id: Int? by remember { mutableStateOf(null) }
     val languageOptions = LanguageOption.entries
     val context = LocalContext.current
     val (selectedLanguage, onLanguageSelected) = remember { mutableStateOf(languageOptions[0]) }
 
     var showSearchDialog by remember { mutableStateOf(false) }
 
-    Column(modifier = modifier.padding(all = 16.dp)) {
+    Column(
+        modifier = modifier.padding(all = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -101,8 +104,8 @@ fun PatientDataView(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
         OutlinedTextField(
-            value = id,
-            onValueChange = { id = it },
+            value = document,
+            onValueChange = { document = it },
             label = { Text(text = stringResource(R.string.document_number_optional)) },
             placeholder = { Text(text = stringResource(R.string.document_number_optional)) },
         )
@@ -122,16 +125,22 @@ fun PatientDataView(
                 }
             )
         }
-        CheckBoxText(text = stringResource(R.string.remember_patient)) { rememberPatient = it }
+        CheckBoxText(
+            text = stringResource(R.string.remember_patient),
+            isChecked = rememberPatient
+        ) { rememberPatient = it }
         Button(
             onClick = {
                 onClick.invoke(
-                    name.text,
-                    lastName.text,
-                    selectedGender,
-                    age.text.toInt(),
-                    id.text,
-                    selectedLanguage.mqttValue,
+                    PatientModel(
+                        id?:0,
+                        name.text,
+                        lastName.text,
+                        selectedGender,
+                        age.text.toInt(),
+                        document.text,
+                        selectedLanguage.mqttValue
+                    ),
                     rememberPatient
                 )
             },
@@ -146,11 +155,12 @@ fun PatientDataView(
         SearchPatientDialog(
             onDismiss = { showSearchDialog = false },
             onPatientSelected = { patient ->
+                id = patient.id
                 name = TextFieldValue(patient.name)
                 lastName = TextFieldValue(patient.lastName)
                 onGenderSelected(patient.gender)
                 age = TextFieldValue(patient.age.toString())
-                id = TextFieldValue(patient.documentNumber ?: "")
+                document = TextFieldValue(patient.documentNumber ?: "")
                 onLanguageSelected(languageOptions.firstOrNull {
                     it.mqttValue == patient.language
                 } ?: languageOptions[0])
@@ -168,7 +178,7 @@ private fun Preview() {
         Scaffold(modifier = Modifier.fillMaxSize()) {
             PatientDataView(
                 searchResults = emptyList(),
-                onClick = { _, _, _, _, _, _, _ -> },
+                onClick = { _, _ -> },
                 searchPatient = {},
                 modifier = Modifier
                     .fillMaxWidth()
