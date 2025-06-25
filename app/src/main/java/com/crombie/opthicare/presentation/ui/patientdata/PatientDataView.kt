@@ -2,10 +2,12 @@ package com.crombie.opthicare.presentation.ui.patientdata
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
@@ -31,6 +33,7 @@ import com.crombie.opthicare.R
 import com.crombie.opthicare.domain.model.PatientModel
 import com.crombie.opthicare.presentation.ui.common.CheckBoxText
 import com.crombie.opthicare.presentation.ui.common.RadioButtonText
+import com.crombie.opthicare.presentation.ui.common.TopBarView
 import com.crombie.opthicare.presentation.ui.theme.OpthiCareTheme
 import com.crombie.opthicare.presentation.utils.LanguageOption
 import com.crombie.opthicare.presentation.utils.ThemePreview
@@ -58,8 +61,7 @@ fun PatientDataView(
     var showSearchDialog by remember { mutableStateOf(false) }
 
     Column(
-        modifier = modifier.padding(all = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+        modifier = modifier.padding(all = 16.dp)
     ) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -70,7 +72,10 @@ fun PatientDataView(
                 modifier = Modifier.padding(vertical = 8.dp)
             )
             IconButton(onClick = { showSearchDialog = true }) {
-                Icon(Icons.Default.Search, contentDescription = stringResource(R.string.search_patient))
+                Icon(
+                    Icons.Default.Search,
+                    contentDescription = stringResource(R.string.search_patient)
+                )
             }
         }
         OutlinedTextField(
@@ -133,7 +138,7 @@ fun PatientDataView(
             onClick = {
                 onClick.invoke(
                     PatientModel(
-                        id?:0,
+                        id ?: 0,
                         name.text,
                         lastName.text,
                         selectedGender,
@@ -164,6 +169,7 @@ fun PatientDataView(
                 onLanguageSelected(languageOptions.firstOrNull {
                     it.mqttValue == patient.language
                 } ?: languageOptions[0])
+                rememberPatient = true
             },
             patients = searchResults,
             onSearchQueryChange = { searchPatient(it) }
@@ -176,14 +182,19 @@ fun PatientDataView(
 private fun Preview() {
     OpthiCareTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) {
-            PatientDataView(
-                searchResults = emptyList(),
-                onClick = { _, _ -> },
-                searchPatient = {},
+            TopBarView(
+                title = "Patient Form",
                 modifier = Modifier
-                    .fillMaxWidth()
+                    .fillMaxSize()
                     .padding(it)
-            )
+            ) {
+                PatientDataView(
+                    searchResults = emptyList(),
+                    onClick = { _, _ -> },
+                    searchPatient = {},
+                    modifier = Modifier.width(IntrinsicSize.Min),
+                )
+            }
         }
     }
 }

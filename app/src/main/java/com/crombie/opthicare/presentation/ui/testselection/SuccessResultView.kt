@@ -42,17 +42,17 @@ fun SuccessResultView(
     onFinishAndGenerateReport: () -> Unit
 ) {
     val title = when (testType) {
-        TestType.VISUAL_ACUITY -> "¡Test de Agudeza Visual Finalizado!"
-        TestType.COLOR_BLINDNESS -> "¡Test de Daltonismo Finalizado!"
-        TestType.MACULA -> "¡Test de Mácula Finalizado!"
-        TestType.VISUAL_FIELD_TEST -> "¡Test de Campimetría Finalizado!"
+        TestType.VISUAL_ACUITY -> stringResource(R.string.visual_acuity_test_finished)
+        TestType.COLOR_BLINDNESS -> stringResource(R.string.color_blindness_test_finished)
+        TestType.MACULA -> stringResource(R.string.macula_test_finished)
+        TestType.VISUAL_FIELD_TEST -> stringResource(R.string.visual_field_test_finished)
     }
 
     val subtitle = when (testType) {
-        TestType.VISUAL_ACUITY -> "Has completado el test de Agudeza Visual exitosamente."
-        TestType.COLOR_BLINDNESS -> "Has completado el test de Daltonismo exitosamente."
-        TestType.MACULA -> "Has completado el test de Mácula exitosamente."
-        TestType.VISUAL_FIELD_TEST -> "Has completado el test de Campimetría exitosamente."
+        TestType.VISUAL_ACUITY -> stringResource(R.string.visual_acuity_test_finished_description)
+        TestType.COLOR_BLINDNESS -> stringResource(R.string.color_blindness_test_finished_description)
+        TestType.MACULA -> stringResource(R.string.macula_test_finished_description)
+        TestType.VISUAL_FIELD_TEST -> stringResource(R.string.visual_field_test_finished_description)
     }
 
     Column(

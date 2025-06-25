@@ -1,6 +1,18 @@
 package com.crombie.opthicare.presentation.ui.navigation
 
+import android.os.Parcelable
+import kotlinx.parcelize.Parcelize
 import kotlinx.serialization.Serializable
+
+@Serializable
+@Parcelize
+data class PatientUI(
+    val name: String,
+    val lastName: String,
+    val gender: String,
+    val age: Int,
+    val documentNumber: String?,
+) : Parcelable
 
 @Serializable
 sealed class MainNavigationComponents {
@@ -33,5 +45,8 @@ sealed class MainNavigationComponents {
     data object PatientData: MainNavigationComponents()
 
     @Serializable
-    data object TestSelection: MainNavigationComponents()
+    data class TestSelection(val patientData: PatientUI): MainNavigationComponents()
+
+    @Serializable
+    data class Report(val patientData: PatientUI): MainNavigationComponents()
 }

@@ -1,7 +1,8 @@
 package com.crombie.opthicare.presentation.ui.navigation
 
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -14,6 +15,7 @@ import androidx.lifecycle.flowWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
 import com.crombie.opthicare.R
 import com.crombie.opthicare.presentation.ui.common.TopBarView
 import com.crombie.opthicare.presentation.ui.configuration.AdminConfigurationView
@@ -28,11 +30,14 @@ import com.crombie.opthicare.presentation.ui.doctordata.DoctorDataViewModel
 import com.crombie.opthicare.presentation.ui.main.MainMenuView
 import com.crombie.opthicare.presentation.ui.patientdata.PatientDataView
 import com.crombie.opthicare.presentation.ui.patientdata.PatientDataViewModel
+import com.crombie.opthicare.presentation.ui.report.ReportScreen
 import com.crombie.opthicare.presentation.ui.testselection.TestIntroView
 import com.crombie.opthicare.presentation.ui.vrsetup.VRSetupView
 import com.crombie.opthicare.presentation.ui.vrsetup.VRSetupViewModel
+import com.crombie.opthicare.presentation.utils.CustomNavType
 import com.crombie.opthicare.presentation.utils.UiState
 import com.crombie.opthicare.presentation.utils.navigateUpTo
+import kotlin.reflect.typeOf
 
 @Composable
 fun AppNavigation(
@@ -104,7 +109,18 @@ fun AppNavigation(
 
             LaunchedEffect(uiSate.value) {
                 if (uiSate.value is UiState.Success) {
-                    navController.navigate(MainNavigationComponents.TestSelection)
+                    val patient = (uiSate.value as UiState.Success).data
+                    navController.navigate(
+                        MainNavigationComponents.TestSelection(
+                            PatientUI(
+                                patient.name,
+                                patient.lastName,
+                                patient.gender,
+                                patient.age,
+                                patient.documentNumber
+                            )
+                        )
+                    )
                     viewModel.resetState()
                 }
             }
@@ -128,19 +144,51 @@ fun AppNavigation(
                             rememberPatient
                         )
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.width(IntrinsicSize.Min)
                 )
             }
         }
 
-        composable<MainNavigationComponents.TestSelection> {
+        composable<MainNavigationComponents.TestSelection>(
+            typeMap = mapOf(
+                typeOf<PatientUI>() to CustomNavType(PatientUI::class.java, PatientUI.serializer())
+            )
+        ) {
+            val patient = it.toRoute<MainNavigationComponents.TestSelection>().patientData
             TopBarView(
                 title = stringResource(id = R.string.test_selection),
                 modifier = Modifier.fillMaxSize()
             ) {
-                TestIntroView {
-                    navController.navigateUpTo(MainNavigationComponents.Main)
-                }
+                TestIntroView(
+                    goToHome = { navController.navigateUpTo(MainNavigationComponents.Main) },
+                    goToReport = {
+                        navController.navigate(
+                            MainNavigationComponents.Report(
+                                PatientUI(
+                                    patient.name,
+                                    patient.lastName,
+                                    patient.gender,
+                                    patient.age,
+                                    patient.documentNumber
+                                )
+                            )
+                        )
+                    }
+                )
+            }
+        }
+
+        composable<MainNavigationComponents.Report>(
+            typeMap = mapOf(
+                typeOf<PatientUI>() to CustomNavType(PatientUI::class.java, PatientUI.serializer())
+            )
+        ) {
+            val patient = it.toRoute<MainNavigationComponents.Report>().patientData
+            TopBarView(
+                title = stringResource(R.string.ophthalmology_report),
+                modifier = Modifier.fillMaxSize()
+            ) {
+                ReportScreen(patient)
             }
         }
 

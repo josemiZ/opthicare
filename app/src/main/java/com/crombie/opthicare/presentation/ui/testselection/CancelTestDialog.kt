@@ -99,7 +99,7 @@ fun CancelTestDialog(
                 HorizontalDivider()
 
                 Text(
-                    text = stringResource(R.string.when_the_test_is_cancelled_the_data_will_not_be_saved),
+                    text = stringResource(R.string.if_the_test_is_cancelled_the_data_will_not_be_saved),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.Gray,
                     modifier = Modifier

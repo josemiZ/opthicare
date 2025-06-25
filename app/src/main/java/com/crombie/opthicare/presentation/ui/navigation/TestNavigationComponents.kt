@@ -12,7 +12,4 @@ object TestNavigationComponents {
 
     @Serializable
     object TestInProgress
-
-    @Serializable
-    object Report
 }

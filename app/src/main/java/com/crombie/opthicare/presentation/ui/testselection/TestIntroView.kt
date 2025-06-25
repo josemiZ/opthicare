@@ -13,7 +13,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.crombie.opthicare.presentation.ui.navigation.TestNavigationComponents
-import com.crombie.opthicare.presentation.ui.report.ReportInProgressView
 import com.crombie.opthicare.presentation.ui.testselection.vrcalibration.InstructionStep
 import com.crombie.opthicare.presentation.ui.testselection.vrcalibration.VrCalibrationTestView
 import com.crombie.opthicare.presentation.ui.testselection.vrcalibration.VrCalibrationViewModel
@@ -21,7 +20,8 @@ import com.crombie.opthicare.presentation.ui.testselection.vrcalibration.VrCalib
 @Composable
 fun TestIntroView(
     modifier: Modifier = Modifier,
-    goToHome: () -> Unit
+    goToHome: () -> Unit,
+    goToReport: () -> Unit
 ) {
     val innerNavController = rememberNavController()
     val testFlowViewModel = hiltViewModel<TestFlowViewModel>()
@@ -91,9 +91,7 @@ fun TestIntroView(
                         testFlowViewModel.reset()
                         innerNavController.navigate(TestNavigationComponents.TestSelection)
                     },
-                    onFinishAndGenerateReport = {
-                        innerNavController.navigate(TestNavigationComponents.Report)
-                    }
+                    onFinishAndGenerateReport = goToReport
                 )
             } else {
                 TestLoadingView(
@@ -111,10 +109,6 @@ fun TestIntroView(
                     }
                 )
             }
-        }
-
-        composable<TestNavigationComponents.Report> {
-            ReportInProgressView()
         }
     }
 }

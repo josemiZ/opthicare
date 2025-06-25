@@ -25,8 +25,8 @@ class PatientDataViewModel @Inject constructor(
     private val searchPatientUseCase: SearchPatientUseCase,
     private val mqttUseCase: MqttUseCase,
 ): BaseViewModel() {
-    private val _saveState = MutableStateFlow<UiState<Unit>>(UiState.Idle)
-    val saveState: StateFlow<UiState<Unit>> = _saveState
+    private val _saveState = MutableStateFlow<UiState<PatientModel>>(UiState.Idle)
+    val saveState: StateFlow<UiState<PatientModel>> = _saveState
 
     private val _searchResults = mutableStateOf<List<PatientModel>>(emptyList())
     val searchResults: State<List<PatientModel>> = _searchResults
@@ -62,13 +62,13 @@ class PatientDataViewModel @Inject constructor(
                 _saveState.value = if (rememberPatient) {
                     val saveSuccess = savePatientUseCase(patient)
                     if (publishSuccess && saveSuccess) {
-                        UiState.Success(Unit)
+                        UiState.Success(patient)
                     } else {
                         UiState.Error(context.getString(R.string.could_not_save_patient_data))
                     }
                 } else {
                     if (publishSuccess) {
-                        UiState.Success(Unit)
+                        UiState.Success(patient)
                     } else {
                         UiState.Error(context.getString(R.string.could_not_send_language))
                     }
