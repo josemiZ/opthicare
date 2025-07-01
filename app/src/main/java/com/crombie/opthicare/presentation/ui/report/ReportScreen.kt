@@ -28,7 +28,7 @@ fun ReportScreen(patientUI: PatientUI) {
             VisualAcuitySection(right = "8/10", left = "7/10", modifier = Modifier.weight(1f))
             ColorBlindnessSection(modifier = Modifier.weight(1f))
         }
-        MacularVisionSection()
-        VisualFieldSection()
+        //MacularVisionSection()
+        //VisualFieldSection()
     }
 }

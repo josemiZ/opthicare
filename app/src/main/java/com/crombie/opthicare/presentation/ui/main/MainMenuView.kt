@@ -52,11 +52,11 @@ fun MainMenuView(modifier: Modifier = Modifier, onNavigationClicked: (MainNaviga
     val navBackStackEntry by innerNavController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination?.route.orEmpty()
 
-    val patientFormTitle = stringResource(id = R.string.patient_form)
+    val homePageTitle = stringResource(id = R.string.home_page)
     val configurationTitle = stringResource(id = R.string.configuration)
 
     val title = if (currentDestination == MenuNavigationComponents.PATIENT_FORM.name) {
-        patientFormTitle
+        homePageTitle
     } else {
         configurationTitle
     }
@@ -73,7 +73,7 @@ fun MainMenuView(modifier: Modifier = Modifier, onNavigationClicked: (MainNaviga
                 HorizontalDivider()
 
                 NavigationDrawerItem(
-                    label = { Text(patientFormTitle) },
+                    label = { Text(homePageTitle) },
                     selected = currentDestination == MenuNavigationComponents.PATIENT_FORM.name,
                     onClick = {
                         innerNavController.navigate(MenuNavigationComponents.PATIENT_FORM.name)

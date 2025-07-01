@@ -33,6 +33,7 @@
     <string name="doctor_form">Doctor Form</string>
     <string name="vr_setup">VR Setup</string>
     <string name="patient_form">Patient Form</string>
+    <string name="home_page">Home Page</string>
     <string name="menu">Menu</string>
     <string name="begin_patient_test">Begin Patient test</string>
     <string name="visual_acuity">Visual Acuity</string>
