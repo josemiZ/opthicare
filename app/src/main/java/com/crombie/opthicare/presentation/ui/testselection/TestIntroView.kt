@@ -21,7 +21,7 @@ import com.crombie.opthicare.presentation.ui.testselection.vrcalibration.VrCalib
 fun TestIntroView(
     modifier: Modifier = Modifier,
     goToHome: () -> Unit,
-    goToReport: () -> Unit
+    goToReport: (TestResult) -> Unit
 ) {
     val innerNavController = rememberNavController()
     val testFlowViewModel = hiltViewModel<TestFlowViewModel>()
@@ -91,7 +91,7 @@ fun TestIntroView(
                         testFlowViewModel.reset()
                         innerNavController.navigate(TestNavigationComponents.TestSelection)
                     },
-                    onFinishAndGenerateReport = goToReport
+                    onFinishAndGenerateReport = { result?.let(goToReport) }
                 )
             } else {
                 TestLoadingView(

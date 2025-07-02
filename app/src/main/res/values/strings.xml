@@ -123,4 +123,6 @@
     <string name="expected_ideal_value_10_10">Expected ideal value: 10/10</string>
     <string name="result_of_chromatic_perception_test">Result of chromatic perception test</string>
     <string name="no_color_blindness_detected">No color blindness detected</string>
+    <string name="color_blindness_detected">Color blindness detected</string>
+    <string name="macular_vision">Macular Vision</string>
 </resources>

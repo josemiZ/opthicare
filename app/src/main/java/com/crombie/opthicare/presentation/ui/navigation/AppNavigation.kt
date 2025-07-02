@@ -32,6 +32,7 @@ import com.crombie.opthicare.presentation.ui.patientdata.PatientDataView
 import com.crombie.opthicare.presentation.ui.patientdata.PatientDataViewModel
 import com.crombie.opthicare.presentation.ui.report.ReportScreen
 import com.crombie.opthicare.presentation.ui.testselection.TestIntroView
+import com.crombie.opthicare.presentation.ui.testselection.TestResult
 import com.crombie.opthicare.presentation.ui.vrsetup.VRSetupView
 import com.crombie.opthicare.presentation.ui.vrsetup.VRSetupViewModel
 import com.crombie.opthicare.presentation.utils.CustomNavType
@@ -161,7 +162,7 @@ fun AppNavigation(
             ) {
                 TestIntroView(
                     goToHome = { navController.navigateUpTo(MainNavigationComponents.Main) },
-                    goToReport = {
+                    goToReport = { result ->
                         navController.navigate(
                             MainNavigationComponents.Report(
                                 PatientUI(
@@ -170,7 +171,8 @@ fun AppNavigation(
                                     patient.gender,
                                     patient.age,
                                     patient.documentNumber
-                                )
+                                ),
+                                result
                             )
                         )
                     }
@@ -180,15 +182,17 @@ fun AppNavigation(
 
         composable<MainNavigationComponents.Report>(
             typeMap = mapOf(
-                typeOf<PatientUI>() to CustomNavType(PatientUI::class.java, PatientUI.serializer())
+                typeOf<PatientUI>() to CustomNavType(PatientUI::class.java, PatientUI.serializer()),
+                typeOf<TestResult>() to CustomNavType(TestResult::class.java, TestResult.serializer())
             )
         ) {
             val patient = it.toRoute<MainNavigationComponents.Report>().patientData
+            val result = it.toRoute<MainNavigationComponents.Report>().testResult
             TopBarView(
                 title = stringResource(R.string.ophthalmology_report),
                 modifier = Modifier.fillMaxSize()
             ) {
-                ReportScreen(patient)
+                ReportScreen(patient, result)
             }
         }
 

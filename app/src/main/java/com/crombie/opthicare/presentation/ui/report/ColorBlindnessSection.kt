@@ -28,7 +28,15 @@ import androidx.compose.ui.unit.dp
 import com.crombie.opthicare.R
 
 @Composable
-fun ColorBlindnessSection(modifier: Modifier = Modifier) {
+fun ColorBlindnessSection(
+    errorPercentage: Int,
+    modifier: Modifier = Modifier
+) {
+    val text = if (errorPercentage < 30) {
+        stringResource(R.string.no_color_blindness_detected)
+    } else {
+        stringResource(R.string.color_blindness_detected)
+    }
     Card(
         modifier = modifier.padding(8.dp),
         shape = RoundedCornerShape(8.dp),
@@ -73,7 +81,7 @@ fun ColorBlindnessSection(modifier: Modifier = Modifier) {
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        stringResource(R.string.no_color_blindness_detected),
+                        text,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF0F2C5C)
                     )
