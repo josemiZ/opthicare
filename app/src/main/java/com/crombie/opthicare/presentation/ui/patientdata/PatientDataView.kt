@@ -2,12 +2,8 @@ package com.crombie.opthicare.presentation.ui.patientdata
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
@@ -15,7 +11,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,10 +28,7 @@ import com.crombie.opthicare.R
 import com.crombie.opthicare.domain.model.PatientModel
 import com.crombie.opthicare.presentation.ui.common.CheckBoxText
 import com.crombie.opthicare.presentation.ui.common.RadioButtonText
-import com.crombie.opthicare.presentation.ui.common.TopBarView
-import com.crombie.opthicare.presentation.ui.theme.OpthiCareTheme
 import com.crombie.opthicare.presentation.utils.LanguageOption
-import com.crombie.opthicare.presentation.utils.ThemePreview
 
 @Composable
 fun PatientDataView(
@@ -174,27 +166,5 @@ fun PatientDataView(
             patients = searchResults,
             onSearchQueryChange = { searchPatient(it) }
         )
-    }
-}
-
-@ThemePreview
-@Composable
-private fun Preview() {
-    OpthiCareTheme {
-        Scaffold(modifier = Modifier.fillMaxSize()) {
-            TopBarView(
-                title = "Patient Form",
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(it)
-            ) {
-                PatientDataView(
-                    searchResults = emptyList(),
-                    onClick = { _, _ -> },
-                    searchPatient = {},
-                    modifier = Modifier.width(IntrinsicSize.Min),
-                )
-            }
-        }
     }
 }

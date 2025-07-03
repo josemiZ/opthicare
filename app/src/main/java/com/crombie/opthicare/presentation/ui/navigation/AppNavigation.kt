@@ -8,6 +8,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -17,6 +18,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.crombie.opthicare.R
+import com.crombie.opthicare.presentation.ui.common.ReportTopAppBar
 import com.crombie.opthicare.presentation.ui.common.TopBarView
 import com.crombie.opthicare.presentation.ui.configuration.AdminConfigurationView
 import com.crombie.opthicare.presentation.ui.configuration.DoctorConfigurationView
@@ -37,7 +39,11 @@ import com.crombie.opthicare.presentation.ui.vrsetup.VRSetupView
 import com.crombie.opthicare.presentation.ui.vrsetup.VRSetupViewModel
 import com.crombie.opthicare.presentation.utils.CustomNavType
 import com.crombie.opthicare.presentation.utils.UiState
+import com.crombie.opthicare.presentation.utils.captureComposableAsBitmapA4
+import com.crombie.opthicare.presentation.utils.createPdfFromBitmap
+import com.crombie.opthicare.presentation.utils.downloadAndOpenPdf
 import com.crombie.opthicare.presentation.utils.navigateUpTo
+import com.crombie.opthicare.presentation.utils.sharePdf
 import kotlin.reflect.typeOf
 
 @Composable
@@ -87,7 +93,9 @@ fun AppNavigation(
 
             TopBarView(
                 title = stringResource(id = R.string.vr_setup),
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
+                showBackButton = true,
+                onBackClick = { navController.popBackStack() }
             ) {
                 VRSetupView(
                     uiState = uiState,
@@ -128,7 +136,9 @@ fun AppNavigation(
 
             TopBarView(
                 title = stringResource(id = R.string.patient_form),
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
+                showBackButton = true,
+                onBackClick = { navController.popBackStack() }
             ) {
                 PatientDataView(
                     searchResults = searchResults.value,
@@ -158,7 +168,9 @@ fun AppNavigation(
             val patient = it.toRoute<MainNavigationComponents.TestSelection>().patientData
             TopBarView(
                 title = stringResource(id = R.string.test_selection),
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
+                showBackButton = true,
+                onBackClick = { navController.popBackStack() }
             ) {
                 TestIntroView(
                     goToHome = { navController.navigateUpTo(MainNavigationComponents.Main) },
@@ -183,14 +195,41 @@ fun AppNavigation(
         composable<MainNavigationComponents.Report>(
             typeMap = mapOf(
                 typeOf<PatientUI>() to CustomNavType(PatientUI::class.java, PatientUI.serializer()),
-                typeOf<TestResult>() to CustomNavType(TestResult::class.java, TestResult.serializer())
+                typeOf<TestResult>() to CustomNavType(
+                    TestResult::class.java,
+                    TestResult.serializer()
+                )
             )
         ) {
+
             val patient = it.toRoute<MainNavigationComponents.Report>().patientData
             val result = it.toRoute<MainNavigationComponents.Report>().testResult
-            TopBarView(
+            val context = LocalContext.current
+
+            ReportTopAppBar(
                 title = stringResource(R.string.ophthalmology_report),
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
+                onHomeClick = { navController.navigateUpTo(MainNavigationComponents.Main) },
+                onDownloadClick = {
+                    captureComposableAsBitmapA4(
+                        context = context,
+                        content = { ReportScreen(patient, result) },
+                        onCaptured = { bitmap ->
+                            val file = createPdfFromBitmap(context, bitmap)
+                            downloadAndOpenPdf(context, file)
+                        }
+                    )
+                },
+                onShareClick = {
+                    captureComposableAsBitmapA4(
+                        context = context,
+                        content = { ReportScreen(patient, result) },
+                        onCaptured = { bitmap ->
+                            val file = createPdfFromBitmap(context, bitmap)
+                            sharePdf(context, file)
+                        }
+                    )
+                }
             ) {
                 ReportScreen(patient, result)
             }
@@ -199,7 +238,9 @@ fun AppNavigation(
         composable<MainNavigationComponents.DoctorConfiguration> {
             TopBarView(
                 title = stringResource(id = R.string.doctor_form),
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
+                showBackButton = true,
+                onBackClick = { navController.popBackStack() }
             ) {
                 DoctorConfigurationView(doctorName = "Miguel Zea", clinicName = "St. Louis")
             }
@@ -208,7 +249,9 @@ fun AppNavigation(
         composable<MainNavigationComponents.VRConfiguration> {
             TopBarView(
                 title = stringResource(id = R.string.vr_setup),
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
+                showBackButton = true,
+                onBackClick = { navController.popBackStack() }
             ) {
                 VRConfigurationView()
             }
@@ -217,7 +260,9 @@ fun AppNavigation(
         composable<MainNavigationComponents.AdminConfiguration> {
             TopBarView(
                 title = stringResource(id = R.string.configuration),
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
+                showBackButton = true,
+                onBackClick = { navController.popBackStack() }
             ) {
                 AdminConfigurationView()
             }
@@ -229,7 +274,9 @@ fun AppNavigation(
 
             TopBarView(
                 title = stringResource(id = R.string.validate_license),
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
+                showBackButton = true,
+                onBackClick = { navController.popBackStack() }
             ) {
                 LicenseValidationView(
                     state = state,
@@ -244,7 +291,11 @@ fun AppNavigation(
         composable<MainNavigationComponents.LicenseCreation> {
             val viewModel = hiltViewModel<LicenseCreationViewModel>()
 
-            TopBarView(title = stringResource(id = R.string.create_license)) {
+            TopBarView(
+                title = stringResource(id = R.string.create_license),
+                showBackButton = true,
+                onBackClick = { navController.popBackStack() }
+            ) {
                 LicenseCreationView(createLicense = { day, month, year ->
                     viewModel.createLicense(day, month, year)
                 })

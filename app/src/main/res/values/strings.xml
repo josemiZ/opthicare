@@ -125,4 +125,6 @@
     <string name="no_color_blindness_detected">No color blindness detected</string>
     <string name="color_blindness_detected">Color blindness detected</string>
     <string name="macular_vision">Macular Vision</string>
+    <string name="share_report">Share Report</string>
+    <string name="open_pdf_with">Open PDF with...</string>
 </resources>

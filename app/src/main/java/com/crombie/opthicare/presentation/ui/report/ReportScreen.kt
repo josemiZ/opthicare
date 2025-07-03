@@ -29,15 +29,19 @@ fun ReportScreen(
             date = currentDate
         )
         Row(horizontalArrangement = Arrangement.SpaceBetween) {
-            VisualAcuitySection(
-                right = testResult.visualAcuity?.rightEye?.accuracy.orEmpty(),
-                left = testResult.visualAcuity?.leftEye?.accuracy.orEmpty(),
-                modifier = Modifier.weight(1f)
-            )
-            ColorBlindnessSection(
-                errorPercentage = testResult.colorBlindness?.errorPercentage ?: 0,
-                modifier = Modifier.weight(1f)
-            )
+            testResult.visualAcuity?.let {
+                VisualAcuitySection(
+                    right = it.rightEye.accuracy,
+                    left = it.leftEye.accuracy,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            testResult.colorBlindness?.let {
+                ColorBlindnessSection(
+                    errorPercentage = it.errorPercentage,
+                    modifier = Modifier.weight(1f)
+                )
+            }
         }
         testResult.macula?.let { MacularVisionSection(it) }
         //VisualFieldSection()
