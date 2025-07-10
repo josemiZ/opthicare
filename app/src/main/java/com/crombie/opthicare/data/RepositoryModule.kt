@@ -1,15 +1,19 @@
 package com.crombie.opthicare.data
 
+import com.crombie.opthicare.data.remote.FtpClient
 import com.crombie.opthicare.data.repository.DoctorRepositoryImpl
+import com.crombie.opthicare.data.repository.FileRepositoryImpl
 import com.crombie.opthicare.data.repository.LicenseRepositoryImpl
 import com.crombie.opthicare.data.repository.MqttRepositoryImpl
 import com.crombie.opthicare.data.repository.PatientRepositoryImpl
 import com.crombie.opthicare.domain.repository.DoctorRepository
+import com.crombie.opthicare.domain.repository.FileRepository
 import com.crombie.opthicare.domain.repository.LicenseRepository
 import com.crombie.opthicare.domain.repository.MqttRepository
 import com.crombie.opthicare.domain.repository.PatientRepository
 import dagger.Binds
 import dagger.Module
+import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 
@@ -36,4 +40,9 @@ abstract class RepositoryModule {
     abstract fun bindLicenseRepository(
         licenseRepositoryImpl: LicenseRepositoryImpl
     ): LicenseRepository
+
+    @Binds
+    abstract fun bindFileRepository(
+        fileRepositoryImpl: FileRepositoryImpl
+    ): FileRepository
 }

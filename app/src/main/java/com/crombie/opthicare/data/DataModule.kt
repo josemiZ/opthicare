@@ -13,6 +13,7 @@ import com.crombie.opthicare.data.local.database.DoctorDao
 import com.crombie.opthicare.data.local.database.PatientDao
 import com.crombie.opthicare.data.local.datastore.MqttConnectionPrefs
 import com.crombie.opthicare.data.local.datastore.MqttConnectionPrefsImpl
+import com.crombie.opthicare.data.remote.FtpClient
 import com.hivemq.client.mqtt.MqttClient
 import com.hivemq.client.mqtt.mqtt5.Mqtt5AsyncClient
 import dagger.Module
@@ -49,6 +50,7 @@ object DataModule {
     }
 
     @Provides
+    @Singleton
     fun providesMqttAsyncClient(): Mqtt5AsyncClient = MqttClient.builder()
         .useMqttVersion5()
         .identifier(UUID.randomUUID().toString())
@@ -60,6 +62,17 @@ object DataModule {
         .password("TMt6liA8rf7YVL&b?9>!".toByteArray())
         .applySimpleAuth()
         .buildAsync()
+
+    @Provides
+    @Singleton
+    fun provideFtpClient(): FtpClient {
+        return FtpClient(
+            server = "ftp://151.106.106.195",
+            username = "u627626038",
+            password = "Dina7539%",
+            port = 21
+        )
+    }
 
     @Provides
     fun provideRoomDatabase(

@@ -9,7 +9,7 @@ import java.io.IOException
 abstract class BaseViewModel: ViewModel() {
     private var fetchJob: Job? = null
 
-    fun fetchJob(job: suspend () -> Unit, onError: (String) -> Unit) {
+    fun fetchJob(job: suspend () -> Unit, onError: suspend (String) -> Unit) {
         fetchJob?.cancel()
         fetchJob = viewModelScope.launch {
             try {

@@ -7,6 +7,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -21,10 +24,12 @@ import com.crombie.opthicare.R
 import com.crombie.opthicare.presentation.ui.common.ReportTopAppBar
 import com.crombie.opthicare.presentation.ui.common.TopBarView
 import com.crombie.opthicare.presentation.ui.configuration.AdminConfigurationView
-import com.crombie.opthicare.presentation.ui.configuration.DoctorConfigurationView
+import com.crombie.opthicare.presentation.ui.configuration.doctor.DoctorConfigurationView
 import com.crombie.opthicare.presentation.ui.configuration.VRConfigurationView
 import com.crombie.opthicare.presentation.ui.configuration.createlicense.LicenseCreationView
 import com.crombie.opthicare.presentation.ui.configuration.createlicense.LicenseCreationViewModel
+import com.crombie.opthicare.presentation.ui.configuration.doctor.DoctorConfigurationViewModel
+import com.crombie.opthicare.presentation.ui.configuration.doctor.DoctorUi
 import com.crombie.opthicare.presentation.ui.configuration.licensevalidation.LicenseValidationView
 import com.crombie.opthicare.presentation.ui.configuration.licensevalidation.LicenseValidationViewModel
 import com.crombie.opthicare.presentation.ui.doctordata.DoctorDataView
@@ -33,6 +38,7 @@ import com.crombie.opthicare.presentation.ui.main.MainMenuView
 import com.crombie.opthicare.presentation.ui.patientdata.PatientDataView
 import com.crombie.opthicare.presentation.ui.patientdata.PatientDataViewModel
 import com.crombie.opthicare.presentation.ui.report.ReportScreen
+import com.crombie.opthicare.presentation.ui.report.ReportViewModel
 import com.crombie.opthicare.presentation.ui.testselection.TestIntroView
 import com.crombie.opthicare.presentation.ui.testselection.TestResult
 import com.crombie.opthicare.presentation.ui.vrsetup.VRSetupView
@@ -206,6 +212,19 @@ fun AppNavigation(
             val result = it.toRoute<MainNavigationComponents.Report>().testResult
             val context = LocalContext.current
 
+            val viewModel = hiltViewModel<ReportViewModel>()
+
+            LaunchedEffect(Unit) {
+                captureComposableAsBitmapA4(
+                    context = context,
+                    content = { ReportScreen(patient, result) },
+                    onCaptured = { bitmap ->
+                        val pdfFile = createPdfFromBitmap(context, bitmap, patient)
+                        viewModel.uploadFile(pdfFile)
+                    }
+                )
+            }
+
             ReportTopAppBar(
                 title = stringResource(R.string.ophthalmology_report),
                 modifier = Modifier.fillMaxSize(),
@@ -215,7 +234,7 @@ fun AppNavigation(
                         context = context,
                         content = { ReportScreen(patient, result) },
                         onCaptured = { bitmap ->
-                            val file = createPdfFromBitmap(context, bitmap)
+                            val file = createPdfFromBitmap(context, bitmap, patient)
                             downloadAndOpenPdf(context, file)
                         }
                     )
@@ -225,7 +244,7 @@ fun AppNavigation(
                         context = context,
                         content = { ReportScreen(patient, result) },
                         onCaptured = { bitmap ->
-                            val file = createPdfFromBitmap(context, bitmap)
+                            val file = createPdfFromBitmap(context, bitmap, patient)
                             sharePdf(context, file)
                         }
                     )
@@ -236,13 +255,41 @@ fun AppNavigation(
         }
 
         composable<MainNavigationComponents.DoctorConfiguration> {
-            TopBarView(
-                title = stringResource(id = R.string.doctor_form),
-                modifier = Modifier.fillMaxSize(),
-                showBackButton = true,
-                onBackClick = { navController.popBackStack() }
-            ) {
-                DoctorConfigurationView(doctorName = "Miguel Zea", clinicName = "St. Louis")
+            val viewModel = hiltViewModel<DoctorConfigurationViewModel>()
+            var doctorUi by remember { mutableStateOf<DoctorUi?>(null) }
+            var errorMessage by remember { mutableStateOf<String?>(null) }
+
+            LaunchedEffect(Unit) {
+                viewModel.getDoctorData()
+            }
+
+            LaunchedEffect(Unit) {
+                viewModel.navigationEvent.collect { event ->
+                    when (event) {
+                        is DoctorConfigurationViewModel.NavigationEvent.ShowDoctor -> {
+                            doctorUi = event.doctorUi
+                        }
+                        is DoctorConfigurationViewModel.NavigationEvent.Error -> {
+                            errorMessage = event.message
+                        }
+                        is DoctorConfigurationViewModel.NavigationEvent.UpdateDoctor -> {
+                            navController.popBackStack()
+                        }
+                    }
+                }
+            }
+
+            doctorUi?.let {
+                TopBarView(
+                    title = stringResource(id = R.string.doctor_form),
+                    modifier = Modifier.fillMaxSize(),
+                    showBackButton = true,
+                    onBackClick = { navController.popBackStack() }
+                ) {
+                    DoctorConfigurationView(doctorName = it.name, clinicName = it.clinic) { name, clinic ->
+                        viewModel.updateDoctorData(name, clinic)
+                    }
+                }
             }
         }
 

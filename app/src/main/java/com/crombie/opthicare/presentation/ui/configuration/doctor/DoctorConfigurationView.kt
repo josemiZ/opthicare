@@ -1,4 +1,4 @@
-package com.crombie.opthicare.presentation.ui.configuration
+package com.crombie.opthicare.presentation.ui.configuration.doctor
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,7 +24,8 @@ import com.crombie.opthicare.presentation.utils.ThemePreview
 fun DoctorConfigurationView(
     doctorName: String,
     clinicName: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onSaveChanges: (String, String) -> Unit = { _,_ -> },
 ) {
 
     var name by remember { mutableStateOf(TextFieldValue(doctorName)) }
@@ -48,7 +49,7 @@ fun DoctorConfigurationView(
             placeholder = { Text(text = stringResource(R.string.clinic_name)) }
         )
         Button(
-            onClick = { /*TODO*/ },
+            onClick = { onSaveChanges.invoke(name.text, clinic.text) },
             modifier = Modifier.padding(top = 8.dp),
             enabled = name.text.isNotBlank() && clinic.text.isNotBlank()
         ) {

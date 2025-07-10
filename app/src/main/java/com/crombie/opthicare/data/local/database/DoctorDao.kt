@@ -25,5 +25,5 @@ interface DoctorDao {
     fun getDoctorAsFlow(): Flow<Doctor?>
 
     @Query("UPDATE Doctor SET name = :name, clinic = :clinic WHERE uid = 1")
-    suspend fun updateDoctor(name: String, clinic: String)
+    suspend fun updateDoctor(name: String, clinic: String): Int
 }

@@ -8,4 +8,5 @@ interface DoctorRepository {
     suspend fun saveDoctorData(name: String, clinic: String): Long
     suspend fun getDoctorData(): DoctorModel?
     fun getDoctorFlow(): Flow<DoctorModel?>
+    suspend fun updateDoctor(name: String, clinic: String): Int
 }

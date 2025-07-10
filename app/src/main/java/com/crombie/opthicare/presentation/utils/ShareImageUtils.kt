@@ -14,8 +14,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.ComposeView
 import androidx.core.content.FileProvider
 import com.crombie.opthicare.R
+import com.crombie.opthicare.presentation.ui.navigation.PatientUI
 import java.io.File
 import java.io.FileOutputStream
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 fun captureComposableAsBitmapA4(
     context: Context,
@@ -35,7 +39,8 @@ fun captureComposableAsBitmapA4(
     val rootView = (context as? Activity)?.window?.decorView as? ViewGroup
     rootView?.addView(composeView, ViewGroup.LayoutParams(widthPx, heightPx))
 
-    composeView.viewTreeObserver.addOnGlobalLayoutListener(object : ViewTreeObserver.OnGlobalLayoutListener {
+    composeView.viewTreeObserver.addOnGlobalLayoutListener(object :
+        ViewTreeObserver.OnGlobalLayoutListener {
         override fun onGlobalLayout() {
             if (composeView.isAttachedToWindow) {
                 composeView.viewTreeObserver.removeOnGlobalLayoutListener(this)
@@ -53,7 +58,13 @@ fun captureComposableAsBitmapA4(
     })
 }
 
-fun createPdfFromBitmap(context: Context, bitmap: Bitmap): File {
+fun getDate(isSimple: Boolean): String {
+    val pattern = if (isSimple) "dd/MM/yyyy" else "ddMMyyyyHHmm"
+    val sdf = SimpleDateFormat(pattern, Locale.getDefault())
+    return sdf.format(Date())
+}
+
+fun createPdfFromBitmap(context: Context, bitmap: Bitmap, patientUI: PatientUI): File {
     val pdfDocument = PdfDocument()
     val pageInfo = PdfDocument.PageInfo.Builder(bitmap.width, bitmap.height, 1).create()
     val page = pdfDocument.startPage(pageInfo)
@@ -63,7 +74,12 @@ fun createPdfFromBitmap(context: Context, bitmap: Bitmap): File {
 
     pdfDocument.finishPage(page)
 
-    val file = File(context.cacheDir, "report_a4.pdf")
+
+    val pdfFileName = patientUI.documentNumber.orEmpty() +
+            "${patientUI.name}${patientUI.lastName}" +
+            getDate(false)
+
+    val file = File(context.cacheDir, "Result test $pdfFileName.pdf")
     pdfDocument.writeTo(FileOutputStream(file))
     pdfDocument.close()
 
@@ -95,7 +111,8 @@ fun sharePdf(context: Context, file: File) {
 }
 
 fun downloadAndOpenPdf(context: Context, pdfFile: File) {
-    val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+    val downloadsDir =
+        Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
     val targetFile = File(downloadsDir, pdfFile.name)
 
     try {
@@ -112,10 +129,16 @@ fun downloadAndOpenPdf(context: Context, pdfFile: File) {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
 
-        context.startActivity(Intent.createChooser(intent, context.getString(R.string.open_pdf_with)))
+        context.startActivity(
+            Intent.createChooser(
+                intent,
+                context.getString(R.string.open_pdf_with)
+            )
+        )
 
     } catch (e: Exception) {
-        Toast.makeText(context, "Error saving or opening PDF: ${e.message}", Toast.LENGTH_LONG).show()
+        Toast.makeText(context, "Error saving or opening PDF: ${e.message}", Toast.LENGTH_LONG)
+            .show()
     }
 }
 

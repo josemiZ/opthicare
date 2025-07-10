@@ -15,10 +15,14 @@ class DoctorRepositoryImpl @Inject constructor(
     }
 
     override suspend fun getDoctorData(): DoctorModel? {
-        TODO("Not yet implemented")
+        return doctorDao.getDoctor()?.let { DoctorModel(it.name, it.clinic) }
     }
 
     override fun getDoctorFlow(): Flow<DoctorModel?> {
         return doctorDao.getDoctorAsFlow().map { it -> it?.let { DoctorModel(it.name, it.clinic) }}
+    }
+
+    override suspend fun updateDoctor(name: String, clinic: String): Int {
+        return doctorDao.updateDoctor(name, clinic)
     }
 }

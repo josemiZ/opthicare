@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.crombie.opthicare.presentation.ui.navigation.PatientUI
 import com.crombie.opthicare.presentation.ui.testselection.TestResult
+import com.crombie.opthicare.presentation.utils.getDate
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -17,8 +18,7 @@ fun ReportScreen(
     patientUI: PatientUI,
     testResult: TestResult
 ) {
-    val sdf = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-    val currentDate = sdf.format(Date())
+    val currentDate = getDate(true)
     Column(modifier = Modifier.fillMaxSize()) {
         PatientInfoSection(
             name = patientUI.name,
