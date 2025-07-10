@@ -15,8 +15,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.crombie.opthicare.R
 
 @Composable
 fun AdminScreen(viewModel: AdminViewModel = hiltViewModel()) {
@@ -26,7 +28,7 @@ fun AdminScreen(viewModel: AdminViewModel = hiltViewModel()) {
         is AdminUiState.Loading -> Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
 
         is AdminUiState.AwaitingPassword -> AdminPasswordDialog(
-            title = "Acceso de Administrador",
+            title = stringResource(R.string.admin_access),
             onConfirm = { viewModel.verifyPassword(it) },
             onCancel = {}
         )
@@ -40,14 +42,16 @@ fun AdminScreen(viewModel: AdminViewModel = hiltViewModel()) {
         }
 
         is AdminUiState.LicenseNotFound -> Column(
-            Modifier.fillMaxSize().padding(24.dp),
+            Modifier
+                .fillMaxSize()
+                .padding(24.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text("No se encontró una licencia activa.", style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.there_is_no_active_license), style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(16.dp))
             Button(onClick = { viewModel.requestPasswordForCreation() }) {
-                Text("Crear nueva licencia")
+                Text(stringResource(R.string.create_new_license))
             }
         }
 
@@ -57,7 +61,7 @@ fun AdminScreen(viewModel: AdminViewModel = hiltViewModel()) {
         )
 
         is AdminUiState.InvalidPassword -> AdminPasswordDialog(
-            title = "Contraseña incorrecta. Inténtelo de nuevo.",
+            title = stringResource(R.string.invalid_password_try_again),
             onConfirm = { viewModel.verifyPassword(it) },
             onCancel = {}
         )

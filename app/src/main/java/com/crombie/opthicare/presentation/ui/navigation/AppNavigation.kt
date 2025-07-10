@@ -327,10 +327,7 @@ fun AppNavigation(
             ) {
                 LicenseValidationView(
                     state = state,
-                    checkLicense = viewModel::checkLicense,
-                    onNavigateToCreate = {
-                        navController.navigate(MainNavigationComponents.LicenseCreation)
-                    }
+                    onCheckLicense = viewModel::checkLicense
                 )
             }
         }

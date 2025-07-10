@@ -127,4 +127,22 @@
     <string name="macular_vision">Macular Vision</string>
     <string name="share_report">Share Report</string>
     <string name="open_pdf_with">Open PDF with...</string>
+    <string name="admin_access">Admin access</string>
+    <string name="there_is_no_active_license">There is no active license.</string>
+    <string name="create_new_license">Create new license</string>
+    <string name="invalid_password_try_again">Invalid password. Try again.</string>
+    <string name="update_license">Update license</string>
+    <string name="license">License</string>
+    <string name="license_period">License period</string>
+    <string name="to">To:</string>
+    <string name="no_valid_license_found">No valid license found</string>
+    <string name="warning">Warning!</string>
+    <string name="license_expired_in_x_days">The license will expire in %1$s days. Please contact Ophticare to extend your service.</string>
+    <string name="to_update_your_license">To update your license</string>
+    <string name="phone">Phone</string>
+    <string name="phone_description">+54 11 5555-1234</string>
+    <string name="email">Email</string>
+    <string name="email_description">soporte@ophticare.com</string>
+    <string name="website">Website</string>
+    <string name="website_description">www.ophticare.com</string>
 </resources>

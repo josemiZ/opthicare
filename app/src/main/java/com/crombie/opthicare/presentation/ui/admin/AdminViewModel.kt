@@ -9,7 +9,6 @@ import com.crombie.opthicare.domain.usecase.CreateLicenseUseCase
 import com.crombie.opthicare.domain.usecase.ValidateLicenseUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
-import java.util.Date
 import javax.inject.Inject
 
 @HiltViewModel
@@ -43,9 +42,8 @@ class AdminViewModel @Inject constructor(
         viewModelScope.launch {
             val result = validateLicenseUseCase.execute()
             _uiState.value = when (result) {
-                is LicenseState.Valid, is LicenseState.Expired -> AdminUiState.ShowLicense(
-                    expiryDate = result.licenseDate ?: Date()
-                )
+                is LicenseState.Valid -> AdminUiState.ShowLicense(result.expirationDate)
+                is LicenseState.Expired -> AdminUiState.ShowLicense(result.expirationDate)
                 is LicenseState.NotFound -> AdminUiState.LicenseNotFound
             }
         }
