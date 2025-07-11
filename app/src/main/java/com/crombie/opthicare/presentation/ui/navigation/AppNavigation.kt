@@ -24,10 +24,8 @@ import com.crombie.opthicare.R
 import com.crombie.opthicare.presentation.ui.common.ReportTopAppBar
 import com.crombie.opthicare.presentation.ui.common.TopBarView
 import com.crombie.opthicare.presentation.ui.configuration.AdminConfigurationView
-import com.crombie.opthicare.presentation.ui.configuration.doctor.DoctorConfigurationView
 import com.crombie.opthicare.presentation.ui.configuration.VRConfigurationView
-import com.crombie.opthicare.presentation.ui.configuration.createlicense.LicenseCreationView
-import com.crombie.opthicare.presentation.ui.configuration.createlicense.LicenseCreationViewModel
+import com.crombie.opthicare.presentation.ui.configuration.doctor.DoctorConfigurationView
 import com.crombie.opthicare.presentation.ui.configuration.doctor.DoctorConfigurationViewModel
 import com.crombie.opthicare.presentation.ui.configuration.doctor.DoctorUi
 import com.crombie.opthicare.presentation.ui.configuration.licensevalidation.LicenseValidationView
@@ -329,20 +327,6 @@ fun AppNavigation(
                     state = state,
                     onCheckLicense = viewModel::checkLicense
                 )
-            }
-        }
-
-        composable<MainNavigationComponents.LicenseCreation> {
-            val viewModel = hiltViewModel<LicenseCreationViewModel>()
-
-            TopBarView(
-                title = stringResource(id = R.string.create_license),
-                showBackButton = true,
-                onBackClick = { navController.popBackStack() }
-            ) {
-                LicenseCreationView(createLicense = { day, month, year ->
-                    viewModel.createLicense(day, month, year)
-                })
             }
         }
     }

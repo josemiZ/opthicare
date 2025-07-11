@@ -40,9 +40,6 @@ sealed class MainNavigationComponents {
     data object LicenseValidation : MainNavigationComponents()
 
     @Serializable
-    data object LicenseCreation : MainNavigationComponents()
-
-    @Serializable
     data object PatientData : MainNavigationComponents()
 
     @Serializable
