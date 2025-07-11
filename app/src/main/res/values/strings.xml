@@ -145,4 +145,18 @@
     <string name="email_description">soporte@ophticare.com</string>
     <string name="website">Website</string>
     <string name="website_description">www.ophticare.com</string>
+    <string name="renew_license">Renew License</string>
+    <string name="please_enter_admin_password_to_continue">Please enter admin password to continue</string>
+    <string name="admin_password">Admin Password</string>
+    <string name="please_enter_password">Please enter password</string>
+    <string name="validate_access">Validate access</string>
+    <string name="accept">Accept</string>
+    <string name="cancel">Cancel</string>
+    <string name="license_updated">License Updated!</string>
+    <string name="expiration_date_was_successfully_updated">Expiration date was successfully updated.</string>
+    <string name="new_expiration_date">New expiration date: %1$s</string>
+    <string name="current_expiration_date">Current expiration date</string>
+    <string name="select_new_expiration_date">Select new expiration date</string>
+    <string name="select_date">Select date</string>
+    <string name="new_selected_date">New selected date: %1$s</string>
 </resources>

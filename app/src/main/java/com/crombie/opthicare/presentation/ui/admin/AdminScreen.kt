@@ -24,10 +24,26 @@ import com.crombie.opthicare.R
 fun AdminScreen(viewModel: AdminViewModel = hiltViewModel()) {
     val uiState by viewModel.uiState
 
-    when (uiState) {
-        is AdminUiState.Loading -> Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
+    val showDatePicker by viewModel.showDatePicker
 
-        is AdminUiState.AwaitingPassword -> AdminPasswordDialog(
+    if (showDatePicker) {
+        DatePickerDialog(
+            onDateSelected = { day, month, year ->
+                viewModel.saveDate(day, month, year)
+            },
+            onDismiss = {
+                viewModel.hidePickerDialog()
+            }
+        )
+    }
+
+    when (uiState) {
+        is AdminUiState.Loading -> Box(
+            Modifier.fillMaxSize(),
+            Alignment.Center
+        ) { CircularProgressIndicator() }
+
+        is AdminUiState.AwaitingPassword -> AdminValidationStep(
             title = stringResource(R.string.admin_access),
             onConfirm = { viewModel.verifyPassword(it) },
             onCancel = {}
@@ -37,7 +53,7 @@ fun AdminScreen(viewModel: AdminViewModel = hiltViewModel()) {
             val state = uiState as AdminUiState.ShowLicense
             LicenseDetailScreen(
                 licenseDate = state.expiryDate,
-                onRenewClick = { viewModel.requestPasswordAgain() }
+                onRenewClick = { viewModel.requestPasswordForCreation() }
             )
         }
 
@@ -48,22 +64,34 @@ fun AdminScreen(viewModel: AdminViewModel = hiltViewModel()) {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(stringResource(R.string.there_is_no_active_license), style = MaterialTheme.typography.headlineSmall)
+            Text(
+                stringResource(R.string.there_is_no_active_license),
+                style = MaterialTheme.typography.headlineSmall
+            )
             Spacer(Modifier.height(16.dp))
             Button(onClick = { viewModel.requestPasswordForCreation() }) {
                 Text(stringResource(R.string.create_new_license))
             }
         }
 
-        is AdminUiState.ShowDatePicker -> DatePickerDialog(
-            onDateSelected = { day, month, year -> viewModel.createLicense(day, month, year) },
-            onDismiss = {}
-        )
-
-        is AdminUiState.InvalidPassword -> AdminPasswordDialog(
+        is AdminUiState.InvalidPassword -> AdminValidationStep(
             title = stringResource(R.string.invalid_password_try_again),
             onConfirm = { viewModel.verifyPassword(it) },
             onCancel = {}
         )
+
+        is AdminUiState.ShowUpdateLicense -> {
+            val state = uiState as AdminUiState.ShowUpdateLicense
+            LicenseUpdateStep(
+                currentDate = state.currentDate,
+                selectedDate = state.newDate,
+                onSelectDateClick = { viewModel.requestShowPickerDialog() },
+                onSave = { viewModel.createLicense(state.newDate) }
+            )
+        }
+
+        is AdminUiState.UpdateSuccess -> LicenseUpdateSuccess(
+            newDate = (uiState as AdminUiState.UpdateSuccess).newDate
+        ) { viewModel.checkLicense() }
     }
 }

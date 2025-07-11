@@ -6,6 +6,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.crombie.opthicare.R
 import java.util.Calendar
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -22,9 +24,9 @@ fun DatePickerDialog(onDateSelected: (Int, Int, Int) -> Unit, onDismiss: () -> U
                         onDateSelected(calendar.get(Calendar.DAY_OF_MONTH), calendar.get(Calendar.MONTH) + 1, calendar.get(Calendar.YEAR))
                     }
                 }
-            ) { Text("Aceptar") }
+            ) { Text(stringResource(R.string.accept)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } }
     ) {
         DatePicker(state = datePickerState)
     }
