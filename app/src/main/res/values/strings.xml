@@ -126,7 +126,7 @@
     <string name="color_blindness_detected">Color blindness detected</string>
     <string name="macular_vision">Macular Vision</string>
     <string name="share_report">Share Report</string>
-    <string name="open_pdf_with">Open PDF with...</string>
+    <string name="open_pdf_with">Open PDF with…</string>
     <string name="admin_access">Admin access</string>
     <string name="there_is_no_active_license">There is no active license.</string>
     <string name="create_new_license">Create new license</string>
@@ -159,4 +159,10 @@
     <string name="select_new_expiration_date">Select new expiration date</string>
     <string name="select_date">Select date</string>
     <string name="new_selected_date">New selected date: %1$s</string>
+    <string name="license_expired_title">Your license has expired</string>
+    <string name="license_expired_subtitle">Please contact your administrator to renew access.</string>
+    <string name="contact_info">CONTACT INFORMATION</string>
+    <string name="close_app">Close application</string>
+    <string name="license_blocked_notice">This application will remain locked until the license is renewed</string>
+    <string name="open_admin_menu">Open admin menu</string>
 </resources>

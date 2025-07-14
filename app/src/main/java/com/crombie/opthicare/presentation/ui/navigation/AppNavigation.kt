@@ -1,5 +1,6 @@
 package com.crombie.opthicare.presentation.ui.navigation
 
+import android.app.Activity
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
@@ -24,6 +25,7 @@ import com.crombie.opthicare.R
 import com.crombie.opthicare.presentation.ui.common.ReportTopAppBar
 import com.crombie.opthicare.presentation.ui.common.TopBarView
 import com.crombie.opthicare.presentation.ui.configuration.AdminConfigurationView
+import com.crombie.opthicare.presentation.ui.configuration.LicenseExpiredScreen
 import com.crombie.opthicare.presentation.ui.configuration.VRConfigurationView
 import com.crombie.opthicare.presentation.ui.configuration.doctor.DoctorConfigurationView
 import com.crombie.opthicare.presentation.ui.configuration.doctor.DoctorConfigurationViewModel
@@ -60,6 +62,19 @@ fun AppNavigation(
         navController = navController,
         startDestination = startDestination,
     ) {
+        composable<MainNavigationComponents.LicenseExpired> {
+            val context = LocalContext.current
+            TopBarView(
+                title = "",
+                modifier = Modifier.fillMaxSize(),
+                onBackClick = { navController.popBackStack() }
+            ) {
+                LicenseExpiredScreen {
+                    (context as? Activity)?.finishAffinity()
+                }
+            }
+        }
+
         composable<MainNavigationComponents.DoctorForm> {
             val viewModel = hiltViewModel<DoctorDataViewModel>()
 

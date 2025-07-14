@@ -17,6 +17,8 @@ data class PatientUI(
 
 @Serializable
 sealed class MainNavigationComponents {
+    @Serializable
+    data object LicenseExpired : MainNavigationComponents()
 
     @Serializable
     data object DoctorForm : MainNavigationComponents()

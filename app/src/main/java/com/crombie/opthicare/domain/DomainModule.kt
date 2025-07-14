@@ -42,8 +42,10 @@ object DomainModule {
     @Provides
     fun provideDetermineStartDestinationUseCase(
         repository: DoctorRepository,
-        mqttRepository: MqttRepository
-    ): DetermineStartDestinationUseCase = DetermineStartDestinationUseCase(repository, mqttRepository)
+        mqttRepository: MqttRepository,
+        validateLicenseUseCase: ValidateLicenseUseCase
+    ): DetermineStartDestinationUseCase =
+        DetermineStartDestinationUseCase(repository, mqttRepository, validateLicenseUseCase)
 
     @Provides
     fun provideMqttUseCase(

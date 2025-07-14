@@ -58,6 +58,7 @@ class MainActivity : ComponentActivity() {
                 val startDestination by mainViewModel.startDestination.collectAsState()
                 if (startDestination != null) {
                     val destination = when (startDestination) {
+                        AppStartDestination.LicenseExpired -> MainNavigationComponents.LicenseExpired
                         AppStartDestination.VRSetup -> MainNavigationComponents.VRConnection
                         AppStartDestination.Main -> MainNavigationComponents.Main
                         else -> MainNavigationComponents.DoctorForm
@@ -81,19 +82,17 @@ class MainActivity : ComponentActivity() {
     private fun setupDynamicShortcut(context: Context) {
         val shortcutManager = context.getSystemService(ShortcutManager::class.java)
 
-        // Crea el intent de destino
         val intent = Intent(context, AdminActivity::class.java).apply {
             action = Intent.ACTION_VIEW
         }
 
         val shortcut = ShortcutInfo.Builder(context, "admin_dynamic_shortcut")
-            .setShortLabel("Admin")
-            .setLongLabel("Abrir menú de administrador")
+            .setShortLabel(getString(R.string.admin_access))
+            .setLongLabel(getString(R.string.open_admin_menu))
             .setIcon(Icon.createWithResource(context, R.mipmap.ic_launcher))
             .setIntent(intent)
             .build()
 
-        // Establece los shortcuts dinámicos
         shortcutManager.dynamicShortcuts = listOf(shortcut)
     }
 }
