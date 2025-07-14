@@ -160,7 +160,7 @@
     <string name="select_date">Seleziona data</string>
     <string name="new_selected_date">Nuova data selezionata: %1$s</string>
     <string name="license_expired_title">La tua licenza è scaduta</string>
-    <string name="license_expired_subtitle">Si prega di contattare l\'amministratore per rinnovare l'accesso.</string>
+    <string name="license_expired_subtitle">Si prega di contattare l\'amministratore per rinnovare l\'accesso.</string>
     <string name="contact_info">INFORMAZIONI DI CONTATTO</string>
     <string name="close_app">Chiudi applicazione</string>
     <string name="license_blocked_notice">Questa applicazione rimarrà bloccata fino al rinnovo della licenza</string>
