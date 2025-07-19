@@ -166,4 +166,17 @@
     <string name="close_app">Cerrar aplicación</string>
     <string name="license_blocked_notice">Esta aplicación permanecerá bloqueada hasta que se renueve la licencia</string>
     <string name="open_admin_menu">Abrir menú de administrador</string>
+    <string name="technical_configuration">Configuración técnica</string>
+    <string name="admin_panel">Panel de administración - Información de red y conectividad</string>
+    <string name="network_detected">Red detectada</string>
+    <string name="local_ip_address">Dirección IP local</string>
+    <string name="conection_type">"Tipo de conexión: "</string>
+    <string name="network">"Red: "</string>
+    <string name="mqtt_port">Puerto MQTT</string>
+    <string name="messaging_broker">Broker de mensajería</string>
+    <string name="protocol">"Protocolo: "</string>
+    <string name="mqtt">MQTT</string>
+    <string name="state">"Estado: "</string>
+    <string name="listening">Escuchando</string>
+    <string name="disconnected">Desconectado</string>
 </resources>

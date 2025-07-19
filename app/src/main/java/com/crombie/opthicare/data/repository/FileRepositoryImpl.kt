@@ -2,6 +2,7 @@ package com.crombie.opthicare.data.repository
 
 import android.content.Context
 import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import com.crombie.opthicare.data.remote.FtpClient
 import com.crombie.opthicare.domain.repository.FileRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -17,7 +18,12 @@ class FileRepositoryImpl @Inject constructor(
 
     override fun isNetworkAvailable(): Boolean {
         val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        return connectivityManager.activeNetworkInfo?.isConnectedOrConnecting == true
+        val currentNetwork = connectivityManager.activeNetwork
+            ?: return false // No active network
+        val capabilities = connectivityManager.getNetworkCapabilities(currentNetwork)
+        return capabilities != null &&
+                capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+                capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
     }
 
     override suspend fun uploadFile(remotePath: String, file: File): Boolean {

@@ -165,4 +165,17 @@
     <string name="close_app">Close application</string>
     <string name="license_blocked_notice">This application will remain locked until the license is renewed</string>
     <string name="open_admin_menu">Open admin menu</string>
+    <string name="technical_configuration">Technical configuration</string>
+    <string name="admin_panel">Admin panel - Conectivity and network info</string>
+    <string name="network_detected">Network detected</string>
+    <string name="local_ip_address">Local IP address</string>
+    <string name="conection_type">"Connection type: "</string>
+    <string name="network">"Network: "</string>
+    <string name="mqtt_port">MQTT port</string>
+    <string name="messaging_broker">Messaging Broker</string>
+    <string name="protocol">"Protocol: "</string>
+    <string name="mqtt">MQTT</string>
+    <string name="state">"State: "</string>
+    <string name="listening">Listening</string>
+    <string name="disconnected">Disconnected</string>
 </resources>

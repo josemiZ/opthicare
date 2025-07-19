@@ -20,4 +20,6 @@ class MqttUseCase @Inject constructor(
     fun subscribe(topic: String): Flow<String> {
         return repository.subscribe(topic)
     }
+
+    fun subscribeAll(): Flow<Pair<String, String>> = repository.subscribeAll()
 }

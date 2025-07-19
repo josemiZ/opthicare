@@ -11,10 +11,13 @@ import androidx.room.Room
 import com.crombie.opthicare.data.local.database.AppDatabase
 import com.crombie.opthicare.data.local.database.DoctorDao
 import com.crombie.opthicare.data.local.database.PatientDao
+import com.crombie.opthicare.data.local.datastore.InMemoryAuthenticator
+import com.crombie.opthicare.data.local.datastore.LocalMqttBroker
 import com.crombie.opthicare.data.local.datastore.MqttConnectionPrefs
 import com.crombie.opthicare.data.local.datastore.MqttConnectionPrefsImpl
 import com.crombie.opthicare.data.remote.FtpClient
 import com.hivemq.client.mqtt.MqttClient
+import com.hivemq.client.mqtt.mqtt3.Mqtt3AsyncClient
 import com.hivemq.client.mqtt.mqtt5.Mqtt5AsyncClient
 import dagger.Module
 import dagger.Provides
@@ -51,16 +54,13 @@ object DataModule {
 
     @Provides
     @Singleton
-    fun providesMqttAsyncClient(): Mqtt5AsyncClient = MqttClient.builder()
-        .useMqttVersion5()
+    fun providesMqttAsyncClient(
+        broker: LocalMqttBroker
+    ): Mqtt3AsyncClient = MqttClient.builder()
+        .useMqttVersion3()
         .identifier(UUID.randomUUID().toString())
-        .serverHost("f576b912a8854866a426e4cbfae84acb.s1.eu.hivemq.cloud")
-        .serverPort(8883)
-        .sslWithDefaultConfig()
-        .simpleAuth()
-        .username("hivemq.webclient.1749667670652")
-        .password("TMt6liA8rf7YVL&b?9>!".toByteArray())
-        .applySimpleAuth()
+        .serverHost(broker.getLocalIpAddress())
+        .serverPort(1883)
         .buildAsync()
 
     @Provides
@@ -88,4 +88,13 @@ object DataModule {
     fun providePatientDao(database: AppDatabase): PatientDao {
         return database.patientDao()
     }
+
+    @Provides @Singleton
+    fun provideAuthenticator(): InMemoryAuthenticator = InMemoryAuthenticator()
+
+    @Provides @Singleton
+    fun provideBroker(
+        @ApplicationContext context: Context,
+        auth: InMemoryAuthenticator
+    ) = LocalMqttBroker(context, auth)
 }

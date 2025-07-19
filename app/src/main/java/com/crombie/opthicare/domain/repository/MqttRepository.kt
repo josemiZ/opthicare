@@ -11,4 +11,5 @@ interface MqttRepository {
     suspend fun publish(topic: String, message: String): Boolean
     fun subscribe(topic: String): Flow<String>
     suspend fun disconnect()
+    fun subscribeAll(): Flow<Pair<String, String>>
 }

@@ -7,6 +7,8 @@ import com.crombie.opthicare.presentation.utils.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
@@ -15,10 +17,12 @@ class MainViewModel @Inject constructor(
     determineStartDestinationUseCase: DetermineStartDestinationUseCase,
 ): BaseViewModel() {
 
-    val startDestination: StateFlow<AppStartDestination?> = determineStartDestinationUseCase()
-        .stateIn(
-            viewModelScope,
-            SharingStarted.WhileSubscribed(5_000),
-            null
+    val startDestination: StateFlow<AppStartDestination?> =
+        flow {
+            emitAll(determineStartDestinationUseCase())
+        }.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = null
         )
 }

@@ -1,11 +1,13 @@
 package com.crombie.opthicare.data
 
 import com.crombie.opthicare.data.remote.FtpClient
+import com.crombie.opthicare.data.repository.BrokerRepositoryImpl
 import com.crombie.opthicare.data.repository.DoctorRepositoryImpl
 import com.crombie.opthicare.data.repository.FileRepositoryImpl
 import com.crombie.opthicare.data.repository.LicenseRepositoryImpl
 import com.crombie.opthicare.data.repository.MqttRepositoryImpl
 import com.crombie.opthicare.data.repository.PatientRepositoryImpl
+import com.crombie.opthicare.domain.repository.BrokerRepository
 import com.crombie.opthicare.domain.repository.DoctorRepository
 import com.crombie.opthicare.domain.repository.FileRepository
 import com.crombie.opthicare.domain.repository.LicenseRepository
@@ -45,4 +47,9 @@ abstract class RepositoryModule {
     abstract fun bindFileRepository(
         fileRepositoryImpl: FileRepositoryImpl
     ): FileRepository
+
+    @Binds
+    abstract fun bindBrokenRepository(
+        brokerRepositoryImpl: BrokerRepositoryImpl
+    ): BrokerRepository
 }

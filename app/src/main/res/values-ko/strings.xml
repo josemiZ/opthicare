@@ -166,4 +166,17 @@
     <string name="close_app">앱 닫기</string>
     <string name="license_blocked_notice">이 애플리케이션은 라이선스가 갱신될 때까지 잠긴 상태로 유지됩니다</string>
     <string name="open_admin_menu">관리자 메뉴 열기</string>
+    <string name="technical_configuration">기술 구성</string>
+    <string name="admin_panel">관리자 패널 - 네트워크 정보</string>
+    <string name="network_detected">네트워크 감지됨</string>
+    <string name="local_ip_address">로컬 IP 주소</string>
+    <string name="conection_type">"연결 유형: "</string>
+    <string name="network">"네트워크: "</string>
+    <string name="mqtt_port">MQTT 포트</string>
+    <string name="messaging_broker">메시지 브로커</string>
+    <string name="protocol">"프로토콜: "</string>
+    <string name="mqtt">MQTT</string>
+    <string name="state">"상태: "</string>
+    <string name="listening">수신 중</string>
+    <string name="disconnected">연결 끊김</string>
 </resources>

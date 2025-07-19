@@ -166,4 +166,17 @@
     <string name="close_app">关闭应用程序</string>
     <string name="license_blocked_notice">此应用程序将保持锁定状态，直到许可证续订</string>
     <string name="open_admin_menu">打开管理员菜单</string>
+    <string name="technical_configuration">技术配置</string>
+    <string name="admin_panel">管理面板 - 网络连接信息</string>
+    <string name="network_detected">检测到网络</string>
+    <string name="local_ip_address">本地IP地址</string>
+    <string name="conection_type">"连接类型: "</string>
+    <string name="network">"网络: "</string>
+    <string name="mqtt_port">MQTT端口</string>
+    <string name="messaging_broker">消息代理</string>
+    <string name="protocol">"协议: "</string>
+    <string name="mqtt">MQTT</string>
+    <string name="state">"状态: "</string>
+    <string name="listening">监听中</string>
+    <string name="disconnected">已断开连接</string>
 </resources>

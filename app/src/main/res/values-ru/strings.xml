@@ -166,4 +166,17 @@
     <string name="close_app">Закрыть приложение</string>
     <string name="license_blocked_notice">Это приложение будет заблокировано до продления лицензии</string>
     <string name="open_admin_menu">Открыть меню администратора</string>
+    <string name="technical_configuration">Техническая конфигурация</string>
+    <string name="admin_panel">Панель администратора - Информация о сети и подключении</string>
+    <string name="network_detected">Сеть обнаружена</string>
+    <string name="local_ip_address">Локальный IP-адрес</string>
+    <string name="conection_type">"Тип подключения: "</string>
+    <string name="network">"Сеть: "</string>
+    <string name="mqtt_port">Порт MQTT</string>
+    <string name="messaging_broker">Брокер сообщений</string>
+    <string name="protocol">"Протокол: "</string>
+    <string name="mqtt">MQTT</string>
+    <string name="state">"Состояние: "</string>
+    <string name="listening">Прослушивание</string>
+    <string name="disconnected">Отключено</string>
 </resources>
