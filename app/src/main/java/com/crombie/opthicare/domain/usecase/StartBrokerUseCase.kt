@@ -7,6 +7,6 @@ import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
 
 class StartBrokerUseCase @Inject constructor(private val repo: BrokerRepository) {
-    operator fun invoke(config: BrokerConfigModel) = repo.start(config)
+    suspend operator fun invoke(config: BrokerConfigModel) = repo.start(config)
     fun observeStatus(): StateFlow<BrokerStatus> = repo.status
 }

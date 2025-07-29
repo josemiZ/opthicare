@@ -16,9 +16,10 @@ import com.crombie.opthicare.data.local.datastore.LocalMqttBroker
 import com.crombie.opthicare.data.local.datastore.MqttConnectionPrefs
 import com.crombie.opthicare.data.local.datastore.MqttConnectionPrefsImpl
 import com.crombie.opthicare.data.remote.FtpClient
+import com.crombie.opthicare.data.remote.NsdServiceDiscovery
+import com.crombie.opthicare.data.remote.NsdServiceRegistrar
 import com.hivemq.client.mqtt.MqttClient
 import com.hivemq.client.mqtt.mqtt3.Mqtt3AsyncClient
-import com.hivemq.client.mqtt.mqtt5.Mqtt5AsyncClient
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -54,14 +55,14 @@ object DataModule {
 
     @Provides
     @Singleton
-    fun providesMqttAsyncClient(
-        broker: LocalMqttBroker
-    ): Mqtt3AsyncClient = MqttClient.builder()
-        .useMqttVersion3()
-        .identifier(UUID.randomUUID().toString())
-        .serverHost(broker.getLocalIpAddress())
-        .serverPort(1883)
-        .buildAsync()
+    fun providesMqttAsyncClient(): Mqtt3AsyncClient {
+        return MqttClient.builder()
+            .useMqttVersion3()
+            .identifier(UUID.randomUUID().toString())
+            .serverHost("mqtt-broker.local")
+            .serverPort(1883)
+            .buildAsync()
+    }
 
     @Provides
     @Singleton
@@ -93,8 +94,19 @@ object DataModule {
     fun provideAuthenticator(): InMemoryAuthenticator = InMemoryAuthenticator()
 
     @Provides @Singleton
+    fun provideNdsServiceRegistrar(
+        @ApplicationContext context: Context
+    ) = NsdServiceRegistrar(context)
+
+    @Provides @Singleton
+    fun provideNdsServiceDiscovery(
+        @ApplicationContext context: Context
+    ) = NsdServiceDiscovery(context)
+
+    @Provides @Singleton
     fun provideBroker(
         @ApplicationContext context: Context,
-        auth: InMemoryAuthenticator
-    ) = LocalMqttBroker(context, auth)
+        auth: InMemoryAuthenticator,
+        nsdRegistrar: NsdServiceRegistrar
+    ) = LocalMqttBroker(context, auth, nsdRegistrar)
 }

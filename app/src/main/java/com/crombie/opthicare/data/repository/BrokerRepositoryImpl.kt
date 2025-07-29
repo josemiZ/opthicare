@@ -12,7 +12,7 @@ class BrokerRepositoryImpl @Inject constructor(
 ) : BrokerRepository {
     override val status: StateFlow<BrokerStatus>
         get() = broker.status
-    override fun start(config: BrokerConfigModel) = broker.startBroker(config.port)
-    override fun stop() = broker.stopBroker()
+    override suspend fun start(config: BrokerConfigModel) = broker.startBroker(config.port)
+    override suspend fun stop() = broker.stopBroker()
     override fun getLocalIp(): String = broker.getLocalIpAddress()
 }

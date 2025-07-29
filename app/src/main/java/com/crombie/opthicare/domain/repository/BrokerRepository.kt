@@ -6,8 +6,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
 interface BrokerRepository {
-    fun start(config: BrokerConfigModel)
-    fun stop()
+    suspend fun start(config: BrokerConfigModel)
+    suspend fun stop()
     fun getLocalIp(): String
     val status: StateFlow<BrokerStatus>
 }

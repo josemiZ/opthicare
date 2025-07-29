@@ -4,5 +4,5 @@ import com.crombie.opthicare.domain.repository.BrokerRepository
 import javax.inject.Inject
 
 class StopBrokerUseCase @Inject constructor(private val repo: BrokerRepository) {
-    operator fun invoke() = repo.stop()
+    suspend operator fun invoke() = repo.stop()
 }

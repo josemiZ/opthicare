@@ -2,20 +2,24 @@ package com.crombie.opthicare.data.local.datastore
 
 import android.content.Context
 import android.net.wifi.WifiManager
+import com.crombie.opthicare.data.remote.NsdServiceRegistrar
 import com.crombie.opthicare.domain.model.BrokerStatus
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.moquette.broker.Server
 import io.moquette.broker.config.MemoryConfig
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.withContext
 import java.net.InetAddress
 import java.util.Properties
 import javax.inject.Inject
 
 class LocalMqttBroker @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val authenticator: InMemoryAuthenticator
+    private val authenticator: InMemoryAuthenticator,
+    private val nsdRegistrar: NsdServiceRegistrar
 ) {
 
     private val server = Server()
@@ -24,8 +28,8 @@ class LocalMqttBroker @Inject constructor(
     private val _status = MutableStateFlow<BrokerStatus>(BrokerStatus.Idle)
     val status: StateFlow<BrokerStatus> = _status.asStateFlow()
 
-    fun startBroker(port: Int) {
-        if (isRunning) return
+    suspend fun startBroker(port: Int) = withContext(Dispatchers.IO) {
+        if (isRunning) return@withContext
 
         _status.value = BrokerStatus.Starting
 
@@ -41,6 +45,7 @@ class LocalMqttBroker @Inject constructor(
                 authenticator,
                 null
             )
+            nsdRegistrar.registerBrokerService(port)
             isRunning = true
             _status.value = BrokerStatus.Started
         } catch (e: Exception) {
@@ -48,9 +53,10 @@ class LocalMqttBroker @Inject constructor(
         }
     }
 
-    fun stopBroker() {
+    suspend fun stopBroker() = withContext(Dispatchers.IO) {
         if (isRunning) {
             server.stopServer()
+            nsdRegistrar.unregisterBrokerService()
             isRunning = false
             _status.value = BrokerStatus.Idle
         }

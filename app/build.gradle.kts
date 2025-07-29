@@ -83,6 +83,8 @@ dependencies {
     implementation(libs.moquette)
     implementation(libs.mqtt.client)
 
+    implementation(libs.mdns)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

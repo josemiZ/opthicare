@@ -10,7 +10,7 @@ class MqttUseCase @Inject constructor(
 ) {
     val connectionState: Flow<MqttConnectionModel> = repository.isConnected
 
-    fun isClientConnected(): Boolean = repository.isClientConnected()
+    suspend fun isClientConnected(): Boolean = repository.isClientConnected()
     suspend fun connect() = repository.connect()
     suspend fun disconnect() = repository.disconnect()
     suspend fun publish(topic: String, message: String): Boolean {

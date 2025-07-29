@@ -37,6 +37,7 @@ class BrokerViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
+            mqttUseCase.connect()
             mqttUseCase.subscribeAll().collect { (topic, payload) ->
                 val message = BrokerMessage(topic, payload, System.currentTimeMillis())
                 _messages.update { current -> current + message }
@@ -85,7 +86,11 @@ class BrokerViewModel @Inject constructor(
         }
     }
 
-    fun stopBroker() = stop()
+    fun stopBroker() {
+        viewModelScope.launch(Dispatchers.IO) {
+            stop()
+        }
+    }
     fun addUser(user: String, pass: String) = addUser.invoke(user, pass)
     fun updateUser(user: String, pass: String) = updateUser.invoke(user, pass)
     fun getIp(): String = getIp.invoke()
