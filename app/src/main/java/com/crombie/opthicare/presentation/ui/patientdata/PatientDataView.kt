@@ -61,7 +61,7 @@ fun PatientDataView(
         ) {
             Text(
                 text = stringResource(R.string.patient_header),
-                modifier = Modifier.padding(vertical = 8.dp)
+                modifier = Modifier.padding(vertical = 8.dp).weight(1f)
             )
             IconButton(onClick = { showSearchDialog = true }) {
                 Icon(

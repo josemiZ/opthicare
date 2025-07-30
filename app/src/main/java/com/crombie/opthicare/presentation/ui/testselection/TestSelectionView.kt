@@ -79,8 +79,8 @@ fun TestSelectionView(
             items(options) { test ->
                 Card(
                     border = BorderStroke(
-                        width = 1.dp,
-                        color = if (test.isSelected) Color(0xFF34C759) else Color.LightGray
+                        width = 4.dp,
+                        color = if (test.isSelected) Color(0xFFD4EDDA) else Color.LightGray
                     ),
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier
@@ -96,18 +96,23 @@ fun TestSelectionView(
                 ) {
                     Column(
                         modifier = Modifier
-                            .padding(16.dp)
                             .height(128.dp)
                             .fillMaxWidth(),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Box {
+                        Box(
+                            Modifier
+                                .fillMaxWidth()
+                                .weight(1f)
+                                .padding(4.dp)) {
                             Icon(
                                 painter = painterResource(id = test.type.iconRes),
                                 contentDescription = null,
                                 tint = Color(0xFF0F2C5C),
-                                modifier = Modifier.size(32.dp)
+                                modifier = Modifier
+                                    .size(32.dp)
+                                    .align(Alignment.BottomCenter)
                             )
                             if (test.isSelected) {
                                 Icon(
@@ -120,11 +125,14 @@ fun TestSelectionView(
                                 )
                             }
                         }
-                        Spacer(modifier = Modifier.height(8.dp))
                         Text(
                             text = stringResource(id = test.type.labelRes),
                             textAlign = TextAlign.Center,
-                            color = Color(0xFF0F2C5C)
+                            color = Color(0xFF0F2C5C),
+                            modifier = Modifier
+                                .padding(vertical = 8.dp)
+                                .padding(horizontal = 16.dp)
+                                .weight(1f)
                         )
                     }
                 }

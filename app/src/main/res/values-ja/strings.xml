@@ -179,4 +179,6 @@
     <string name="state">"状態: "</string>
     <string name="listening">リスニング</string>
     <string name="disconnected">切断されました	</string>
+    <string name="download">Dowload</string>
+    <string name="share">Share</string>
 </resources>

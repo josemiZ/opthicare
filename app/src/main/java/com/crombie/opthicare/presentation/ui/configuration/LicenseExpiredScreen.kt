@@ -72,7 +72,7 @@ fun LicenseExpiredScreen(onCloseApp: () -> Unit) {
         Text(
             text = stringResource(R.string.license_expired_subtitle),
             style = MaterialTheme.typography.bodyMedium,
-            color = colorScheme.secondary,
+            color = colorScheme.secondary, // Texto gris-azulado claro
             textAlign = TextAlign.Center
         )
 
@@ -80,7 +80,7 @@ fun LicenseExpiredScreen(onCloseApp: () -> Unit) {
 
         Card(
             shape = RoundedCornerShape(8.dp),
-            colors = CardDefaults.cardColors(containerColor = colorScheme.tertiary),
+            colors = CardDefaults.cardColors(containerColor = colorScheme.secondary),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
@@ -101,7 +101,7 @@ fun LicenseExpiredScreen(onCloseApp: () -> Unit) {
                         tint = colorScheme.onTertiary
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text(stringResource(id = R.string.email_description), color = colorScheme.onTertiary)
+                    Text(stringResource(R.string.email_description), color = colorScheme.onTertiary)
                 }
 
                 Spacer(Modifier.height(4.dp))
@@ -113,7 +113,7 @@ fun LicenseExpiredScreen(onCloseApp: () -> Unit) {
                         tint = colorScheme.onTertiary
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text(stringResource(id = R.string.phone_description), color = colorScheme.onTertiary)
+                    Text(stringResource(R.string.phone_description), color = colorScheme.onTertiary)
                 }
             }
         }
@@ -126,10 +126,10 @@ fun LicenseExpiredScreen(onCloseApp: () -> Unit) {
                 .fillMaxWidth()
                 .height(48.dp),
             colors = ButtonDefaults.outlinedButtonColors(
-                containerColor = colorScheme.surface,
-                contentColor = colorScheme.primary
+                containerColor = colorScheme.surface,       // Blanco
+                contentColor = colorScheme.primary           // Azul puro
             ),
-            border = BorderStroke(1.dp, colorScheme.outline)
+            border = BorderStroke(1.dp, colorScheme.outline) // Borde gris claro
         ) {
             Icon(Icons.Default.Close, contentDescription = null)
             Spacer(Modifier.width(8.dp))

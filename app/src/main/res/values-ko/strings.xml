@@ -179,4 +179,6 @@
     <string name="state">"상태: "</string>
     <string name="listening">수신 중</string>
     <string name="disconnected">연결 끊김</string>
+    <string name="download">Dowload</string>
+    <string name="share">Share</string>
 </resources>

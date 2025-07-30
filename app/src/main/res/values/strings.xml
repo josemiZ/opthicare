@@ -178,4 +178,6 @@
     <string name="state">"State: "</string>
     <string name="listening">Listening</string>
     <string name="disconnected">Disconnected</string>
+    <string name="download">Download</string>
+    <string name="share">Share</string>
 </resources>

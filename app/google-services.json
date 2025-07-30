@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1047090493232",
+    "project_id": "opthicare",
+    "storage_bucket": "opthicare.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1047090493232:android:56032b7fbac7bc0079baf5",
+        "android_client_info": {
+          "package_name": "com.crombie.opthicare.debug"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBUfhvchii-MTpOF21uMLFCpeJK_6JKWq0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

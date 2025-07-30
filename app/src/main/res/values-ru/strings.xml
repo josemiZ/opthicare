@@ -179,4 +179,6 @@
     <string name="state">"Состояние: "</string>
     <string name="listening">Прослушивание</string>
     <string name="disconnected">Отключено</string>
+    <string name="download">Dowload</string>
+    <string name="share">Share</string>
 </resources>

@@ -179,4 +179,6 @@
     <string name="state">"状态: "</string>
     <string name="listening">监听中</string>
     <string name="disconnected">已断开连接</string>
+    <string name="download">Dowload</string>
+    <string name="share">Share</string>
 </resources>
