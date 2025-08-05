@@ -180,4 +180,12 @@
     <string name="disconnected">Disconnected</string>
     <string name="download">Download</string>
     <string name="share">Share</string>
+    <string name="test_configuration">Test Configuration</string>
+    <string name="exam_type">Exam Type</string>
+    <string name="pattern">Pattern</string>
+    <string name="strategy">Strategy</string>
+    <string name="stimulus_size">Stimulus Size</string>
+    <string name="stimulus_speed">Stimulus Speed</string>
+    <string name="foveal_threshold">Foveal Threshold</string>
+    <string name="fixation_point_design">Fixation Point Design</string>
 </resources>

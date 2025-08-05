@@ -178,6 +178,14 @@
     <string name="state">"Stato: "</string>
     <string name="listening">In ascolto</string>
     <string name="disconnected">Disconnesso</string>
-    <string name="download">Dowload</string>
-    <string name="share">Share</string>
+    <string name="download">Scarica</string>
+    <string name="share">Condividi</string>
+    <string name="test_configuration">Configurazione del test</string>
+    <string name="exam_type">Tipo di esame</string>
+    <string name="pattern">Modello</string>
+    <string name="strategy">Strategia</string>
+    <string name="stimulus_size">Dimensione dello stimolo</string>
+    <string name="stimulus_speed">Velocità dello stimolo</string>
+    <string name="foveal_threshold">Soglia foveale</string>
+    <string name="fixation_point_design">Design del punto di fissazione</string>
 </resources>

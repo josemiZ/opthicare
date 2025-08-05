@@ -80,7 +80,7 @@ fun TestSelectionView(
                 Card(
                     border = BorderStroke(
                         width = 4.dp,
-                        color = if (test.isSelected) Color(0xFFD4EDDA) else Color.LightGray
+                        color = if (test.isSelected) Color(0xFF32AA52) else Color.LightGray
                     ),
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier
@@ -118,7 +118,7 @@ fun TestSelectionView(
                                 Icon(
                                     imageVector = Icons.Default.CheckCircle,
                                     contentDescription = stringResource(R.string.selected_text),
-                                    tint = Color(0xFF34C759),
+                                    tint = Color(0xFF32AA52),
                                     modifier = Modifier
                                         .size(16.dp)
                                         .align(Alignment.TopEnd)

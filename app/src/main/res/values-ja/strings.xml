@@ -179,6 +179,14 @@
     <string name="state">"状態: "</string>
     <string name="listening">リスニング</string>
     <string name="disconnected">切断されました	</string>
-    <string name="download">Dowload</string>
-    <string name="share">Share</string>
+    <string name="download">ダウンロード</string>
+    <string name="share">共有</string>
+    <string name="test_configuration">テスト設定</string>
+    <string name="exam_type">試験タイプ</string>
+    <string name="pattern">パターン</string>
+    <string name="strategy">戦略</string>
+    <string name="stimulus_size">刺激のサイズ</string>
+    <string name="stimulus_speed">刺激の速度</string>
+    <string name="foveal_threshold">中心窩の閾値</string>
+    <string name="fixation_point_design">固視点デザイン</string>
 </resources>

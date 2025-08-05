@@ -13,6 +13,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.crombie.opthicare.presentation.ui.navigation.TestNavigationComponents
+import com.crombie.opthicare.presentation.ui.testselection.visualfield.VisualFieldTestScreen
 import com.crombie.opthicare.presentation.ui.testselection.vrcalibration.InstructionStep
 import com.crombie.opthicare.presentation.ui.testselection.vrcalibration.VrCalibrationTestView
 import com.crombie.opthicare.presentation.ui.testselection.vrcalibration.VrCalibrationViewModel
@@ -70,7 +71,20 @@ fun TestIntroView(
         composable<TestNavigationComponents.TestSelection> {
             TestSelectionView(testFlowViewModel.completedTests.collectAsState().value) { selectedTest ->
                 testFlowViewModel.selectTest(selectedTest)
-                testFlowViewModel.publishTest(selectedTest)
+                when (selectedTest) {
+                    TestType.VISUAL_FIELD_TEST -> {
+                        innerNavController.navigate(TestNavigationComponents.VisualFieldTest)
+                    }
+                    else -> {
+                        testFlowViewModel.publishTest(selectedTest)
+                        innerNavController.navigate(TestNavigationComponents.TestInProgress)
+                    }
+                }
+            }
+        }
+
+        composable<TestNavigationComponents.VisualFieldTest> {
+            VisualFieldTestScreen {
                 innerNavController.navigate(TestNavigationComponents.TestInProgress)
             }
         }

@@ -9,9 +9,6 @@ import androidx.compose.ui.Modifier
 import com.crombie.opthicare.presentation.ui.navigation.PatientUI
 import com.crombie.opthicare.presentation.ui.testselection.TestResult
 import com.crombie.opthicare.presentation.utils.getDate
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 @Composable
 fun ReportScreen(

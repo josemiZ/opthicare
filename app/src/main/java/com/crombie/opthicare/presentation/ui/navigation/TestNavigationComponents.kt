@@ -12,4 +12,7 @@ object TestNavigationComponents {
 
     @Serializable
     object TestInProgress
+
+    @Serializable
+    object VisualFieldTest
 }

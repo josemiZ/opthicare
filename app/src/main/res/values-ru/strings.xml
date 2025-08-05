@@ -179,6 +179,14 @@
     <string name="state">"Состояние: "</string>
     <string name="listening">Прослушивание</string>
     <string name="disconnected">Отключено</string>
-    <string name="download">Dowload</string>
-    <string name="share">Share</string>
+    <string name="download">Скачать</string>
+    <string name="share">Поделиться</string>
+    <string name="test_configuration">Конфигурация теста</string>
+    <string name="exam_type">Тип экзамена</string>
+    <string name="pattern">Шаблон</string>
+    <string name="strategy">Стратегия</string>
+    <string name="stimulus_size">Размер стимула</string>
+    <string name="stimulus_speed">Скорость стимула</string>
+    <string name="foveal_threshold">Фовеальный порог</string>
+    <string name="fixation_point_design">Дизайн точки фиксации</string>
 </resources>
